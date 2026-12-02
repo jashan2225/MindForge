@@ -1,0 +1,27 @@
+# API keys
+.streamlit/secrets.toml
+.env
+.env.*
+
+# Virtual environment
+Notes_ai/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Private documents and uploads
+uploads/
+private/
+*.pdf
+*.mp3
+*.mp4
+*.wav
+
+# Temporary files
+*.log
+
+# Legacy experimental scripts
+check_models.py

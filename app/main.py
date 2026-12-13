@@ -143,6 +143,7 @@ if material_type == "PDF Document":
         type=["pdf"]
     )
 
+
 elif material_type == "Audio":
 
     uploaded_file = st.file_uploader(
@@ -150,12 +151,14 @@ elif material_type == "Audio":
         type=["mp3", "wav", "m4a"]
     )
 
+
 elif material_type == "Image":
 
     uploaded_file = st.file_uploader(
         "Upload your Image",
         type=["png", "jpg", "jpeg"]
     )
+
 
 elif material_type == "YouTube Video":
 
@@ -510,6 +513,66 @@ if st.session_state.extracted_text.strip():
     )
 
     # -----------------------------------
+    # NEW: RETRIEVAL SETTINGS
+    # -----------------------------------
+
+    with st.expander(
+        "Retrieval settings",
+        expanded=True
+    ):
+
+        retrieval_strategy = st.radio(
+            "Retrieval strategy",
+            [
+                "Standard Similarity Search",
+                "MMR"
+            ],
+            index=1,
+            key="retrieval_strategy"
+        )
+
+        use_mmr = (
+            retrieval_strategy == "MMR"
+        )
+
+        lambda_mult = st.slider(
+            "Relevance-diversity balance",
+            min_value=0.0,
+            max_value=1.0,
+            value=0.8,
+            step=0.05,
+            disabled=not use_mmr,
+            key="mmr_lambda"
+        )
+
+        st.caption(
+            "Lower lambda favors diversity; "
+            "higher lambda favors relevance."
+        )
+
+        if use_mmr:
+
+            st.caption(
+                "MMR retrieves relevant chunks while "
+                "reducing repetitive information."
+            )
+
+        else:
+
+            st.caption(
+                "Standard similarity search retrieves "
+                "chunks based on query relevance."
+            )
+
+    # -----------------------------------
+    # RETRIEVAL CONFIGURATION
+    # -----------------------------------
+
+    top_k = 3
+    fetch_k = 10
+    min_score = 0.3
+
+    # -----------------------------------
     # DISPLAY CHAT HISTORY
     # -----------------------------------
 
@@ -584,15 +647,54 @@ if st.session_state.extracted_text.strip():
                     )
 
                     # -----------------------------------
-                    # METADATA-AWARE SEMANTIC SEARCH
+                    # NEW: RETRIEVAL STRATEGY DEBUG
+                    # -----------------------------------
+
+                    print(
+                        "\n--- RETRIEVAL STRATEGY DEBUG ---"
+                    )
+
+                    print(
+                        "Strategy:",
+                        retrieval_strategy
+                    )
+
+                    print(
+                        "Top K:",
+                        top_k
+                    )
+
+                    print(
+                        "Minimum relevance:",
+                        min_score
+                    )
+
+                    if use_mmr:
+
+                        print(
+                            "Fetch K:",
+                            fetch_k
+                        )
+
+                        print(
+                            "Lambda:",
+                            lambda_mult
+                        )
+
+                    # -----------------------------------
+                    # METADATA-AWARE RETRIEVAL
+                    # STANDARD SIMILARITY OR MMR
                     # -----------------------------------
 
                     results = retrieve_page_chunks(
                         search_query,
                         st.session_state.document_chunks,
                         st.session_state.document_embeddings,
-                        top_k=3,
-                        min_score=0.3
+                        top_k=top_k,
+                        min_score=min_score,
+                        use_mmr=use_mmr,
+                        fetch_k=fetch_k,
+                        lambda_mult=lambda_mult
                     )
 
                     # -----------------------------------
@@ -600,6 +702,11 @@ if st.session_state.extracted_text.strip():
                     # -----------------------------------
 
                     if not results:
+
+                        print(
+                            "\nNo sufficiently relevant "
+                            "document chunks found."
+                        )
 
                         answer = (
                             "I couldn't find sufficiently "

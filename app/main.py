@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pymupdf
 
@@ -10,19 +9,42 @@ from app.ai import (
     rewrite_query
 )
 
+from app.query_decomposition import decompose_query
+
 from app.retrieval import (
     build_page_index,
-    retrieve_page_chunks
+    retrieve_multi_query,
+    format_context
 )
 
+from app.token_utils import estimate_tokens
 
-# -----------------------------------
+
+# ===================================
+# RETRIEVAL CONFIGURATION
+# ===================================
+
+TOP_K = 3
+
+FETCH_K = 10
+
+MAX_CHUNKS = 5
+
+MAX_SUBQUERIES = 3
+
+CONTEXT_TOKEN_BUDGET = 1800
+
+DEFAULT_LAMBDA = 0.8
+
+
+# ===================================
 # TEXT CLEANING
-# -----------------------------------
+# ===================================
 
 def clean_text(text):
 
     lines = text.splitlines()
+
     cleaned_lines = []
 
     for line in lines:
@@ -30,14 +52,15 @@ def clean_text(text):
         line = " ".join(line.split())
 
         if line:
+
             cleaned_lines.append(line)
 
     return "\n".join(cleaned_lines)
 
 
-# -----------------------------------
+# ===================================
 # TEXT SPLITTING FOR NOTES
-# -----------------------------------
+# ===================================
 
 def split_text(text, chunk_size=10000):
 
@@ -52,9 +75,9 @@ def split_text(text, chunk_size=10000):
     return chunks
 
 
-# -----------------------------------
+# ===================================
 # PAGE CONFIGURATION
-# -----------------------------------
+# ===================================
 
 st.set_page_config(
     page_title="MindForge",
@@ -63,38 +86,46 @@ st.set_page_config(
 )
 
 
-# -----------------------------------
+# ===================================
 # SESSION STATE
-# -----------------------------------
+# ===================================
 
 if "extracted_text" not in st.session_state:
+
     st.session_state.extracted_text = ""
 
 if "document_pages" not in st.session_state:
+
     st.session_state.document_pages = []
 
 if "ai_notes" not in st.session_state:
+
     st.session_state.ai_notes = ""
 
 if "completed_chunks" not in st.session_state:
+
     st.session_state.completed_chunks = []
 
 if "next_chunk_index" not in st.session_state:
+
     st.session_state.next_chunk_index = 0
 
 if "chat_history" not in st.session_state:
+
     st.session_state.chat_history = []
 
 if "document_chunks" not in st.session_state:
+
     st.session_state.document_chunks = []
 
 if "document_embeddings" not in st.session_state:
+
     st.session_state.document_embeddings = None
 
 
-# -----------------------------------
+# ===================================
 # APPLICATION HEADER
-# -----------------------------------
+# ===================================
 
 st.title("🧠 MindForge")
 
@@ -110,9 +141,9 @@ st.write(
 )
 
 
-# -----------------------------------
+# ===================================
 # MATERIAL SELECTION
-# -----------------------------------
+# ===================================
 
 material_type = st.selectbox(
     "Choose your learning material",
@@ -129,12 +160,13 @@ st.divider()
 st.subheader("📂 Upload Learning Material")
 
 uploaded_file = None
+
 youtube_url = ""
 
 
-# -----------------------------------
+# ===================================
 # FILE UPLOAD
-# -----------------------------------
+# ===================================
 
 if material_type == "PDF Document":
 
@@ -143,14 +175,12 @@ if material_type == "PDF Document":
         type=["pdf"]
     )
 
-
 elif material_type == "Audio":
 
     uploaded_file = st.file_uploader(
         "Upload your Audio",
         type=["mp3", "wav", "m4a"]
     )
-
 
 elif material_type == "Image":
 
@@ -159,7 +189,6 @@ elif material_type == "Image":
         type=["png", "jpg", "jpeg"]
     )
 
-
 elif material_type == "YouTube Video":
 
     youtube_url = st.text_input(
@@ -167,21 +196,28 @@ elif material_type == "YouTube Video":
     )
 
 
-# -----------------------------------
+# ===================================
 # START LEARNING
-# -----------------------------------
+# ===================================
 
 if st.button("🚀 Start Learning"):
 
     # Reset previous document data
 
     st.session_state.extracted_text = ""
+
     st.session_state.document_pages = []
+
     st.session_state.ai_notes = ""
+
     st.session_state.completed_chunks = []
+
     st.session_state.next_chunk_index = 0
+
     st.session_state.chat_history = []
+
     st.session_state.document_chunks = []
+
     st.session_state.document_embeddings = None
 
     if material_type == "YouTube Video":
@@ -190,19 +226,30 @@ if st.button("🚀 Start Learning"):
 
             st.success("YouTube link received!")
 
+            st.info(
+                "YouTube processing will be added soon."
+            )
+
         else:
 
-            st.warning("Please enter a YouTube URL.")
+            st.warning(
+                "Please enter a YouTube URL."
+            )
 
     elif uploaded_file is not None:
 
-        st.success("File uploaded successfully!")
+        st.success(
+            "File uploaded successfully!"
+        )
 
-        st.write("File name:", uploaded_file.name)
+        st.write(
+            "File name:",
+            uploaded_file.name
+        )
 
-        # -----------------------------------
+        # ===================================
         # PDF TEXT EXTRACTION
-        # -----------------------------------
+        # ===================================
 
         if material_type == "PDF Document":
 
@@ -217,9 +264,13 @@ if st.button("🚀 Start Learning"):
 
                 try:
 
-                    st.write("Total pages:", len(doc))
+                    st.write(
+                        "Total pages:",
+                        len(doc)
+                    )
 
                     extracted_text = ""
+
                     pages = []
 
                     for page_number, page in enumerate(
@@ -233,7 +284,7 @@ if st.button("🚀 Start Learning"):
                             page_text
                         )
 
-                        # Preserve individual page metadata
+                        # Preserve page metadata
 
                         if cleaned_page_text:
 
@@ -242,7 +293,7 @@ if st.button("🚀 Start Learning"):
                                 "text": cleaned_page_text
                             })
 
-                        # Preserve combined text for notes
+                        # Combined text for notes
 
                         extracted_text += (
                             f"\n--- Page {page_number} ---\n"
@@ -262,7 +313,9 @@ if st.button("🚀 Start Learning"):
                         extracted_text
                     )
 
-                    st.session_state.document_pages = pages
+                    st.session_state.document_pages = (
+                        pages
+                    )
 
                 finally:
 
@@ -274,9 +327,9 @@ if st.button("🚀 Start Learning"):
                     f"PDF processing failed: {error}"
                 )
 
-            # -----------------------------------
+            # ===================================
             # BUILD PAGE-AWARE DOCUMENT INDEX
-            # -----------------------------------
+            # ===================================
 
             if st.session_state.document_pages:
 
@@ -314,11 +367,15 @@ if st.button("🚀 Start Learning"):
                         embeddings.shape
                     )
 
-                    print("\n--- DOCUMENT INDEX DEBUG ---")
+                    print(
+                        "\n--- DOCUMENT INDEX DEBUG ---"
+                    )
 
                     print(
                         "Pages with readable text:",
-                        len(st.session_state.document_pages)
+                        len(
+                            st.session_state.document_pages
+                        )
                     )
 
                     print(
@@ -351,9 +408,9 @@ if st.button("🚀 Start Learning"):
         )
 
 
-# -----------------------------------
+# ===================================
 # DISPLAY EXTRACTED TEXT
-# -----------------------------------
+# ===================================
 
 if st.session_state.extracted_text.strip():
 
@@ -374,9 +431,9 @@ if st.session_state.extracted_text.strip():
         mime="text/plain"
     )
 
-    # -----------------------------------
+    # ===================================
     # AI STUDY NOTES
-    # -----------------------------------
+    # ===================================
 
     st.divider()
 
@@ -412,7 +469,9 @@ if st.session_state.extracted_text.strip():
         if not has_progress:
 
             st.session_state.completed_chunks = []
+
             st.session_state.next_chunk_index = 0
+
             st.session_state.ai_notes = ""
 
         progress_bar = st.progress(
@@ -474,9 +533,9 @@ if st.session_state.extracted_text.strip():
             )
 
 
-# -----------------------------------
+# ===================================
 # DISPLAY AI NOTES
-# -----------------------------------
+# ===================================
 
 if st.session_state.ai_notes:
 
@@ -496,10 +555,9 @@ if st.session_state.ai_notes:
     )
 
 
-# -----------------------------------
-# CHAT WITH PDF USING
-# CONVERSATION-AWARE RAG
-# -----------------------------------
+# ===================================
+# CHAT WITH PDF
+# ===================================
 
 if st.session_state.extracted_text.strip():
 
@@ -512,9 +570,9 @@ if st.session_state.extracted_text.strip():
         "using intelligent document retrieval."
     )
 
-    # -----------------------------------
-    # NEW: RETRIEVAL SETTINGS
-    # -----------------------------------
+    # ===================================
+    # RETRIEVAL SETTINGS
+    # ===================================
 
     with st.expander(
         "Retrieval settings",
@@ -525,21 +583,52 @@ if st.session_state.extracted_text.strip():
             "Retrieval strategy",
             [
                 "Standard Similarity Search",
-                "MMR"
+                "MMR",
+                "Multi-Query MMR"
             ],
-            index=1,
+            index=2,
             key="retrieval_strategy"
         )
 
-        use_mmr = (
-            retrieval_strategy == "MMR"
+        use_mmr = retrieval_strategy in [
+            "MMR",
+            "Multi-Query MMR"
+        ]
+
+        use_multi_query = (
+            retrieval_strategy == "Multi-Query MMR"
+        )
+
+        # Separate threshold settings for
+        # single-query and multi-query retrieval
+
+        default_min_score = (
+            0.35 if use_multi_query else 0.30
+        )
+
+        min_score = st.slider(
+            "Minimum similarity threshold",
+            min_value=0.0,
+            max_value=1.0,
+            value=default_min_score,
+            step=0.05,
+            key=(
+                "multi_query_min_score"
+                if use_multi_query
+                else "single_query_min_score"
+            )
+        )
+
+        st.caption(
+            "Higher thresholds filter weaker matches "
+            "but may exclude relevant information."
         )
 
         lambda_mult = st.slider(
             "Relevance-diversity balance",
             min_value=0.0,
             max_value=1.0,
-            value=0.8,
+            value=DEFAULT_LAMBDA,
             step=0.05,
             disabled=not use_mmr,
             key="mmr_lambda"
@@ -550,46 +639,44 @@ if st.session_state.extracted_text.strip():
             "higher lambda favors relevance."
         )
 
-        if use_mmr:
+        if use_multi_query:
 
-            st.caption(
-                "MMR retrieves relevant chunks while "
-                "reducing repetitive information."
+            st.info(
+                "Complex questions may be decomposed "
+                "into multiple focused search queries."
             )
 
-        else:
-
             st.caption(
-                "Standard similarity search retrieves "
-                "chunks based on query relevance."
+                f"Maximum subqueries: {MAX_SUBQUERIES} | "
+                f"Maximum final chunks: {MAX_CHUNKS}"
             )
 
-    # -----------------------------------
-    # RETRIEVAL CONFIGURATION
-    # -----------------------------------
+        st.caption(
+            f"Estimated context token budget: "
+            f"{CONTEXT_TOKEN_BUDGET}"
+        )
 
-    top_k = 3
-    fetch_k = 10
-    min_score = 0.3
-
-    # -----------------------------------
+    # ===================================
     # DISPLAY CHAT HISTORY
-    # -----------------------------------
+    # ===================================
 
     for message in st.session_state.chat_history:
 
         with st.chat_message(message["role"]):
 
-            st.markdown(message["content"])
+            st.markdown(
+                message["content"]
+            )
 
-    # -----------------------------------
+    # ===================================
     # CHECK DOCUMENT INDEX
-    # -----------------------------------
+    # ===================================
 
     index_ready = (
         bool(st.session_state.document_pages)
         and bool(st.session_state.document_chunks)
-        and st.session_state.document_embeddings is not None
+        and st.session_state.document_embeddings
+        is not None
     )
 
     if not index_ready:
@@ -599,9 +686,9 @@ if st.session_state.extracted_text.strip():
             "Please process your PDF again."
         )
 
-    # -----------------------------------
+    # ===================================
     # USER QUESTION
-    # -----------------------------------
+    # ===================================
 
     question = st.chat_input(
         "Ask something about your PDF...",
@@ -622,14 +709,18 @@ if st.session_state.extracted_text.strip():
 
                 try:
 
-                    # -----------------------------------
+                    api_key = st.secrets[
+                        "GROQ_API_KEY"
+                    ]
+
+                    # ===================================
                     # QUERY REWRITING
-                    # -----------------------------------
+                    # ===================================
 
                     search_query = rewrite_query(
                         question,
                         st.session_state.chat_history,
-                        st.secrets["GROQ_API_KEY"]
+                        api_key
                     )
 
                     print(
@@ -646,9 +737,52 @@ if st.session_state.extracted_text.strip():
                         search_query
                     )
 
-                    # -----------------------------------
-                    # NEW: RETRIEVAL STRATEGY DEBUG
-                    # -----------------------------------
+                    # ===================================
+                    # QUERY DECOMPOSITION
+                    # ===================================
+
+                    if use_multi_query:
+
+                        search_queries = decompose_query(
+                            question=search_query,
+                            api_key=api_key,
+                            max_subqueries=MAX_SUBQUERIES
+                        )
+
+                    else:
+
+                        search_queries = [
+                            search_query
+                        ]
+
+                    print(
+                        "\n--- SEARCH QUERIES DEBUG ---"
+                    )
+
+                    print(
+                        "Total search queries:",
+                        len(search_queries)
+                    )
+
+                    for index, query in enumerate(
+                        search_queries,
+                        start=1
+                    ):
+
+                        print(
+                            f"Query {index}:",
+                            query
+                        )
+
+                    # ===================================
+                    # RETRIEVAL CONFIGURATION
+                    # ===================================
+
+                    max_final_chunks = (
+                        MAX_CHUNKS
+                        if use_multi_query
+                        else TOP_K
+                    )
 
                     print(
                         "\n--- RETRIEVAL STRATEGY DEBUG ---"
@@ -660,8 +794,8 @@ if st.session_state.extracted_text.strip():
                     )
 
                     print(
-                        "Top K:",
-                        top_k
+                        "Top K per query:",
+                        TOP_K
                     )
 
                     print(
@@ -669,11 +803,21 @@ if st.session_state.extracted_text.strip():
                         min_score
                     )
 
+                    print(
+                        "Maximum final chunks:",
+                        max_final_chunks
+                    )
+
+                    print(
+                        "Context token budget:",
+                        CONTEXT_TOKEN_BUDGET
+                    )
+
                     if use_mmr:
 
                         print(
                             "Fetch K:",
-                            fetch_k
+                            FETCH_K
                         )
 
                         print(
@@ -681,56 +825,66 @@ if st.session_state.extracted_text.strip():
                             lambda_mult
                         )
 
-                    # -----------------------------------
-                    # METADATA-AWARE RETRIEVAL
-                    # STANDARD SIMILARITY OR MMR
-                    # -----------------------------------
+                    # ===================================
+                    # UNIFIED RETRIEVAL PIPELINE
+                    # ===================================
 
-                    results = retrieve_page_chunks(
-                        search_query,
-                        st.session_state.document_chunks,
-                        st.session_state.document_embeddings,
-                        top_k=top_k,
+                    results = retrieve_multi_query(
+                        queries=search_queries,
+                        chunks=(
+                            st.session_state.document_chunks
+                        ),
+                        embeddings=(
+                            st.session_state.document_embeddings
+                        ),
+                        top_k=TOP_K,
                         min_score=min_score,
                         use_mmr=use_mmr,
-                        fetch_k=fetch_k,
-                        lambda_mult=lambda_mult
+                        fetch_k=FETCH_K,
+                        lambda_mult=lambda_mult,
+                        max_chunks=max_final_chunks,
+                        context_token_budget=(
+                            CONTEXT_TOKEN_BUDGET
+                        )
                     )
 
-                    # -----------------------------------
-                    # HANDLE NO RELEVANT RESULTS
-                    # -----------------------------------
+                    # ===================================
+                    # HANDLE EMPTY RETRIEVAL
+                    # ===================================
 
                     if not results:
-
-                        print(
-                            "\nNo sufficiently relevant "
-                            "document chunks found."
-                        )
 
                         answer = (
                             "I couldn't find sufficiently "
                             "relevant information in your PDF."
                         )
 
-                    else:
-
-                        # -----------------------------------
-                        # BUILD CONTEXT WITH METADATA
-                        # -----------------------------------
-
-                        context = "\n\n".join(
-                            f"[Page {result['page']} | "
-                            f"Chunk {result['chunk_id']}]\n"
-                            f"{result['chunk']}"
-                            for result in results
+                        print(
+                            "\n--- RETRIEVAL REJECTED ---"
                         )
 
-                        # -----------------------------------
-                        # RAG DEBUGGING
-                        # -----------------------------------
+                        print(
+                            "No sufficiently relevant "
+                            "chunks were retrieved."
+                        )
 
-                        print("\n--- RAG DEBUG ---")
+                    else:
+
+                        # ===================================
+                        # BUILD CONTEXT WITH METADATA
+                        # ===================================
+
+                        context = format_context(
+                            results
+                        )
+
+                        context_tokens = estimate_tokens(
+                            context
+                        )
+
+                        print(
+                            "\n--- FINAL CONTEXT DEBUG ---"
+                        )
 
                         print(
                             "Retrieved chunks:",
@@ -742,15 +896,23 @@ if st.session_state.extracted_text.strip():
                             len(context.split())
                         )
 
-                        for index, result in enumerate(results):
+                        print(
+                            "Estimated context tokens:",
+                            context_tokens
+                        )
+
+                        print(
+                            "Retrieved pages:",
+                            sorted({
+                                result["page"]
+                                for result in results
+                            })
+                        )
+
+                        for result in results:
 
                             print(
-                                f"\n--- Retrieved Chunk "
-                                f"{index + 1} ---"
-                            )
-
-                            print(
-                                "Chunk ID:",
+                                "\nChunk ID:",
                                 result["chunk_id"]
                             )
 
@@ -764,69 +926,81 @@ if st.session_state.extracted_text.strip():
                                 result["score"]
                             )
 
+                            print(
+                                "Matched queries:",
+                                result.get(
+                                    "matched_queries",
+                                    []
+                                )
+                            )
+
                             print("Chunk content:")
 
-                            print(result["chunk"])
+                            print(
+                                result["chunk"]
+                            )
 
-                        # -----------------------------------
-                        # GENERATE ANSWER WITH CITATION
-                        # VALIDATION AND CORRECTION
-                        # IMPORTANT: OUTSIDE THE FOR LOOP
-                        # -----------------------------------
+                        # ===================================
+                        # ANSWER GENERATION
+                        # ===================================
 
                         def generate_answer(
                             correction_instruction
                         ):
 
                             return chat_with_pdf(
-                                question,
-                                context,
-                                st.secrets["GROQ_API_KEY"],
-                                st.session_state.chat_history,
+                                question=question,
+                                pdf_text=context,
+                                api_key=api_key,
+                                chat_history=(
+                                    st.session_state.chat_history
+                                ),
                                 correction_instruction=(
                                     correction_instruction
                                 )
                             )
 
+                        # ===================================
+                        # CITATION VALIDATION AND CORRECTION
+                        # ===================================
+
                         generation_result = (
                             generate_validated_answer(
-                                generate_answer=generate_answer,
+                                generate_answer=(
+                                    generate_answer
+                                ),
                                 retrieved_chunks=results,
                                 max_retries=1
                             )
                         )
 
-                        # Extract validated answer or fallback
-
-                        answer = generation_result["answer"]
-
-                        # -----------------------------------
-                        # FINAL GENERATION DEBUG
-                        # -----------------------------------
+                        answer = generation_result[
+                            "answer"
+                        ]
 
                         print(
-                            "\n--- FINAL GENERATION DEBUG ---"
+                            "\n--- GENERATION RESULT ---"
                         )
 
                         print(
-                            "Final status:",
+                            "Status:",
                             generation_result["status"]
                         )
 
                         print(
-                            "Generation attempts:",
+                            "Attempts:",
                             generation_result["attempts"]
                         )
 
-                    # -----------------------------------
+                    # ===================================
                     # DISPLAY ANSWER
-                    # -----------------------------------
+                    # ===================================
 
                     st.markdown(answer)
 
-                    # -----------------------------------
-                    # SAVE CONVERSATION HISTORY
-                    # -----------------------------------
+                    # ===================================
+                    # UPDATE CHAT HISTORY
+                    # ===================================
 
                     st.session_state.chat_history.append({
                         "role": "user",

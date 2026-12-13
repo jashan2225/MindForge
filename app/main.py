@@ -1,21 +1,32 @@
 
-
 import streamlit as st
 import pymupdf
 
-from app.ai import generate_notes_with_retry, chat_with_pdf
-from app.retrieval import build_document_index, retrieve_chunks
+from app.citations import generate_validated_answer
+
+from app.ai import (
+    generate_notes_with_retry,
+    chat_with_pdf,
+    rewrite_query
+)
+
+from app.retrieval import (
+    build_page_index,
+    retrieve_page_chunks
+)
 
 
 # -----------------------------------
-# TEXT PROCESSING FUNCTIONS
+# TEXT CLEANING
 # -----------------------------------
 
 def clean_text(text):
+
     lines = text.splitlines()
     cleaned_lines = []
 
     for line in lines:
+
         line = " ".join(line.split())
 
         if line:
@@ -24,11 +35,18 @@ def clean_text(text):
     return "\n".join(cleaned_lines)
 
 
+# -----------------------------------
+# TEXT SPLITTING FOR NOTES
+# -----------------------------------
+
 def split_text(text, chunk_size=10000):
+
     chunks = []
 
     for i in range(0, len(text), chunk_size):
+
         chunk = text[i:i + chunk_size]
+
         chunks.append(chunk)
 
     return chunks
@@ -52,6 +70,9 @@ st.set_page_config(
 if "extracted_text" not in st.session_state:
     st.session_state.extracted_text = ""
 
+if "document_pages" not in st.session_state:
+    st.session_state.document_pages = []
+
 if "ai_notes" not in st.session_state:
     st.session_state.ai_notes = ""
 
@@ -72,17 +93,20 @@ if "document_embeddings" not in st.session_state:
 
 
 # -----------------------------------
-# APP HEADER
+# APPLICATION HEADER
 # -----------------------------------
 
 st.title("🧠 MindForge")
 
-st.write("Your personal AI-powered learning workspace.")
+st.write(
+    "Your personal AI-powered learning workspace."
+)
 
 st.header("Start Learning")
 
 st.write(
-    "Upload your learning material and turn it into structured knowledge."
+    "Upload your learning material and turn it "
+    "into structured knowledge."
 )
 
 
@@ -92,7 +116,12 @@ st.write(
 
 material_type = st.selectbox(
     "Choose your learning material",
-    ["PDF Document", "YouTube Video", "Audio", "Image"]
+    [
+        "PDF Document",
+        "YouTube Video",
+        "Audio",
+        "Image"
+    ]
 )
 
 st.divider()
@@ -102,6 +131,10 @@ st.subheader("📂 Upload Learning Material")
 uploaded_file = None
 youtube_url = ""
 
+
+# -----------------------------------
+# FILE UPLOAD
+# -----------------------------------
 
 if material_type == "PDF Document":
 
@@ -137,24 +170,25 @@ elif material_type == "YouTube Video":
 
 if st.button("🚀 Start Learning"):
 
-    # Clear previous results and progress
+    # Reset previous document data
+
     st.session_state.extracted_text = ""
+    st.session_state.document_pages = []
     st.session_state.ai_notes = ""
     st.session_state.completed_chunks = []
     st.session_state.next_chunk_index = 0
-
-    # Clear previous conversation
     st.session_state.chat_history = []
-
-    # Clear previous document index
     st.session_state.document_chunks = []
     st.session_state.document_embeddings = None
 
     if material_type == "YouTube Video":
 
         if youtube_url.strip():
+
             st.success("YouTube link received!")
+
         else:
+
             st.warning("Please enter a YouTube URL.")
 
     elif uploaded_file is not None:
@@ -162,6 +196,10 @@ if st.button("🚀 Start Learning"):
         st.success("File uploaded successfully!")
 
         st.write("File name:", uploaded_file.name)
+
+        # -----------------------------------
+        # PDF TEXT EXTRACTION
+        # -----------------------------------
 
         if material_type == "PDF Document":
 
@@ -179,32 +217,49 @@ if st.button("🚀 Start Learning"):
                     st.write("Total pages:", len(doc))
 
                     extracted_text = ""
-
-                    has_text = False
+                    pages = []
 
                     for page_number, page in enumerate(
-                        doc, start=1
+                        doc,
+                        start=1
                     ):
 
                         page_text = page.get_text()
 
-                        cleaned_page_text = clean_text(page_text)
+                        cleaned_page_text = clean_text(
+                            page_text
+                        )
+
+                        # Preserve individual page metadata
 
                         if cleaned_page_text:
-                            has_text = True
+
+                            pages.append({
+                                "page": page_number,
+                                "text": cleaned_page_text
+                            })
+
+                        # Preserve combined text for notes
 
                         extracted_text += (
                             f"\n--- Page {page_number} ---\n"
                         )
 
-                        extracted_text += cleaned_page_text + "\n"
+                        extracted_text += (
+                            cleaned_page_text + "\n"
+                        )
 
-                    if not has_text:
+                    if not pages:
+
                         raise ValueError(
                             "No readable text found in this PDF."
                         )
 
-                    st.session_state.extracted_text = extracted_text
+                    st.session_state.extracted_text = (
+                        extracted_text
+                    )
+
+                    st.session_state.document_pages = pages
 
                 finally:
 
@@ -212,27 +267,39 @@ if st.button("🚀 Start Learning"):
 
             except Exception as error:
 
-                st.error(f"PDF processing failed: {error}")
+                st.error(
+                    f"PDF processing failed: {error}"
+                )
 
             # -----------------------------------
-            # BUILD DOCUMENT INDEX
+            # BUILD PAGE-AWARE DOCUMENT INDEX
             # -----------------------------------
 
-            if st.session_state.extracted_text.strip():
+            if st.session_state.document_pages:
 
                 try:
 
-                    with st.spinner("Building document index..."):
+                    with st.spinner(
+                        "Building document index..."
+                    ):
 
-                        chunks, embeddings = build_document_index(
-                            st.session_state.extracted_text
+                        chunks, embeddings = (
+                            build_page_index(
+                                st.session_state.document_pages
+                            )
                         )
 
-                        st.session_state.document_chunks = chunks
+                        st.session_state.document_chunks = (
+                            chunks
+                        )
 
-                        st.session_state.document_embeddings = embeddings
+                        st.session_state.document_embeddings = (
+                            embeddings
+                        )
 
-                    st.success("Document indexed successfully!")
+                    st.success(
+                        "Document indexed successfully!"
+                    )
 
                     st.write(
                         "Total document chunks:",
@@ -240,6 +307,23 @@ if st.button("🚀 Start Learning"):
                     )
 
                     st.write(
+                        "Embedding shape:",
+                        embeddings.shape
+                    )
+
+                    print("\n--- DOCUMENT INDEX DEBUG ---")
+
+                    print(
+                        "Pages with readable text:",
+                        len(st.session_state.document_pages)
+                    )
+
+                    print(
+                        "Total chunks:",
+                        len(chunks)
+                    )
+
+                    print(
                         "Embedding shape:",
                         embeddings.shape
                     )
@@ -253,16 +337,19 @@ if st.button("🚀 Start Learning"):
         else:
 
             st.info(
-                "Processing for this file type will be added soon."
+                "Processing for this file type "
+                "will be added soon."
             )
 
     else:
 
-        st.warning("Please upload your learning material.")
+        st.warning(
+            "Please upload your learning material."
+        )
 
 
 # -----------------------------------
-# DISPLAY EXTRACTED PDF TEXT
+# DISPLAY EXTRACTED TEXT
 # -----------------------------------
 
 if st.session_state.extracted_text.strip():
@@ -284,27 +371,31 @@ if st.session_state.extracted_text.strip():
         mime="text/plain"
     )
 
+    # -----------------------------------
+    # AI STUDY NOTES
+    # -----------------------------------
+
     st.divider()
 
     st.subheader("✨ AI Study Notes")
 
-    # -----------------------------------
-    # AI NOTES GENERATION AND RESUME
-    # -----------------------------------
-
-    chunks = split_text(st.session_state.extracted_text)
+    chunks = split_text(
+        st.session_state.extracted_text
+    )
 
     total_chunks = len(chunks)
 
     has_progress = (
-        0 < st.session_state.next_chunk_index < total_chunks
+        0 < st.session_state.next_chunk_index
+        < total_chunks
     )
 
     if has_progress:
 
         st.info(
-            f"{st.session_state.next_chunk_index}/{total_chunks} "
-            "chunks completed. You can resume generation."
+            f"{st.session_state.next_chunk_index}/"
+            f"{total_chunks} chunks completed. "
+            "You can resume generation."
         )
 
     button_label = (
@@ -315,17 +406,15 @@ if st.session_state.extracted_text.strip():
 
     if st.button(button_label):
 
-        # Start fresh if there is no incomplete run
         if not has_progress:
 
             st.session_state.completed_chunks = []
-
             st.session_state.next_chunk_index = 0
-
             st.session_state.ai_notes = ""
 
         progress_bar = st.progress(
-            st.session_state.next_chunk_index / total_chunks
+            st.session_state.next_chunk_index
+            / total_chunks
         )
 
         status = st.empty()
@@ -336,7 +425,8 @@ if st.session_state.extracted_text.strip():
         ):
 
             status.info(
-                f"Generating chunk {index + 1}/{total_chunks}"
+                f"Generating chunk "
+                f"{index + 1}/{total_chunks}"
             )
 
             try:
@@ -349,28 +439,29 @@ if st.session_state.extracted_text.strip():
             except Exception as error:
 
                 status.error(
-                    f"Failed at chunk {index + 1}/{total_chunks}"
+                    f"Failed at chunk "
+                    f"{index + 1}/{total_chunks}"
                 )
 
                 st.error(str(error))
+
                 break
 
-            # Save completed chunk
             st.session_state.completed_chunks.append(
                 f"## Part {index + 1}\n\n{notes}"
             )
 
-            # Save next chunk position
-            st.session_state.next_chunk_index = index + 1
+            st.session_state.next_chunk_index = (
+                index + 1
+            )
 
-            # Preserve partial notes
             st.session_state.ai_notes = "\n\n".join(
                 st.session_state.completed_chunks
             )
 
-            # Update progress bar
             progress_bar.progress(
-                st.session_state.next_chunk_index / total_chunks
+                st.session_state.next_chunk_index
+                / total_chunks
             )
 
         else:
@@ -381,7 +472,7 @@ if st.session_state.extracted_text.strip():
 
 
 # -----------------------------------
-# DISPLAY AND DOWNLOAD AI NOTES
+# DISPLAY AI NOTES
 # -----------------------------------
 
 if st.session_state.ai_notes:
@@ -390,7 +481,9 @@ if st.session_state.ai_notes:
 
     st.subheader("🧠 AI-Generated Notes")
 
-    st.markdown(st.session_state.ai_notes)
+    st.markdown(
+        st.session_state.ai_notes
+    )
 
     st.download_button(
         label="📥 Download AI Notes",
@@ -401,7 +494,8 @@ if st.session_state.ai_notes:
 
 
 # -----------------------------------
-# CHAT WITH PDF USING RAG
+# CHAT WITH PDF USING
+# CONVERSATION-AWARE RAG
 # -----------------------------------
 
 if st.session_state.extracted_text.strip():
@@ -415,16 +509,23 @@ if st.session_state.extracted_text.strip():
         "using intelligent document retrieval."
     )
 
-    # Display previous conversation
+    # -----------------------------------
+    # DISPLAY CHAT HISTORY
+    # -----------------------------------
+
     for message in st.session_state.chat_history:
 
         with st.chat_message(message["role"]):
 
             st.markdown(message["content"])
 
-    # Check whether document index is ready
+    # -----------------------------------
+    # CHECK DOCUMENT INDEX
+    # -----------------------------------
+
     index_ready = (
-        bool(st.session_state.document_chunks)
+        bool(st.session_state.document_pages)
+        and bool(st.session_state.document_chunks)
         and st.session_state.document_embeddings is not None
     )
 
@@ -435,7 +536,10 @@ if st.session_state.extracted_text.strip():
             "Please process your PDF again."
         )
 
-    # Chat input
+    # -----------------------------------
+    # USER QUESTION
+    # -----------------------------------
+
     question = st.chat_input(
         "Ask something about your PDF...",
         disabled=not index_ready
@@ -443,44 +547,82 @@ if st.session_state.extracted_text.strip():
 
     if question and question.strip():
 
-        # Display user's question
         with st.chat_message("user"):
 
             st.markdown(question)
 
-        # Generate AI response
         with st.chat_message("assistant"):
 
-            with st.spinner("Searching your document..."):
+            with st.spinner(
+                "Searching your document..."
+            ):
 
                 try:
 
-                    # Retrieve relevant chunks
-                    results = retrieve_chunks(
+                    # -----------------------------------
+                    # QUERY REWRITING
+                    # -----------------------------------
+
+                    search_query = rewrite_query(
                         question,
+                        st.session_state.chat_history,
+                        st.secrets["GROQ_API_KEY"]
+                    )
+
+                    print(
+                        "\n--- QUERY REWRITING DEBUG ---"
+                    )
+
+                    print(
+                        "Original question:",
+                        question
+                    )
+
+                    print(
+                        "Rewritten query:",
+                        search_query
+                    )
+
+                    # -----------------------------------
+                    # METADATA-AWARE SEMANTIC SEARCH
+                    # -----------------------------------
+
+                    results = retrieve_page_chunks(
+                        search_query,
                         st.session_state.document_chunks,
                         st.session_state.document_embeddings,
                         top_k=3,
                         min_score=0.3
                     )
 
-                    # Check whether relevant information exists
+                    # -----------------------------------
+                    # HANDLE NO RELEVANT RESULTS
+                    # -----------------------------------
+
                     if not results:
 
                         answer = (
-                            "I couldn't find sufficiently relevant "
-                            "information in your PDF."
+                            "I couldn't find sufficiently "
+                            "relevant information in your PDF."
                         )
 
                     else:
 
-                        # Combine retrieved chunks
+                        # -----------------------------------
+                        # BUILD CONTEXT WITH METADATA
+                        # -----------------------------------
+
                         context = "\n\n".join(
-                            result["chunk"]
+                            f"[Page {result['page']} | "
+                            f"Chunk {result['chunk_id']}]\n"
+                            f"{result['chunk']}"
                             for result in results
                         )
 
-                        # RAG debugging information
+                        # -----------------------------------
+                        # RAG DEBUGGING
+                        # -----------------------------------
+
                         print("\n--- RAG DEBUG ---")
 
                         print(
@@ -496,28 +638,94 @@ if st.session_state.extracted_text.strip():
                         for index, result in enumerate(results):
 
                             print(
-                                f"Chunk {index + 1} score:",
+                                f"\n--- Retrieved Chunk "
+                                f"{index + 1} ---"
+                            )
+
+                            print(
+                                "Chunk ID:",
+                                result["chunk_id"]
+                            )
+
+                            print(
+                                "Page:",
+                                result["page"]
+                            )
+
+                            print(
+                                "Similarity score:",
                                 result["score"]
                             )
 
-                        # Send retrieved context to Groq
-                        answer = chat_with_pdf(
-                            question,
-                            context,
-                            st.secrets["GROQ_API_KEY"],
-                            st.session_state.chat_history
+                            print("Chunk content:")
+
+                            print(result["chunk"])
+
+                        # -----------------------------------
+                        # GENERATE ANSWER WITH CITATION
+                        # VALIDATION AND CORRECTION
+                        # IMPORTANT: OUTSIDE THE FOR LOOP
+                        # -----------------------------------
+
+                        def generate_answer(
+                            correction_instruction
+                        ):
+
+                            return chat_with_pdf(
+                                question,
+                                context,
+                                st.secrets["GROQ_API_KEY"],
+                                st.session_state.chat_history,
+                                correction_instruction=(
+                                    correction_instruction
+                                )
+                            )
+
+                        generation_result = (
+                            generate_validated_answer(
+                                generate_answer=generate_answer,
+                                retrieved_chunks=results,
+                                max_retries=1
+                            )
                         )
 
-                    # Display AI response
+                        # Extract validated answer or fallback
+
+                        answer = generation_result["answer"]
+
+                        # -----------------------------------
+                        # FINAL GENERATION DEBUG
+                        # -----------------------------------
+
+                        print(
+                            "\n--- FINAL GENERATION DEBUG ---"
+                        )
+
+                        print(
+                            "Final status:",
+                            generation_result["status"]
+                        )
+
+                        print(
+                            "Generation attempts:",
+                            generation_result["attempts"]
+                        )
+
+                    # -----------------------------------
+                    # DISPLAY ANSWER
+                    # -----------------------------------
+
                     st.markdown(answer)
 
-                    # Save user's question
+                    # -----------------------------------
+                    # SAVE CONVERSATION HISTORY
+                    # -----------------------------------
+
                     st.session_state.chat_history.append({
                         "role": "user",
                         "content": question
                     })
 
-                    # Save AI response
                     st.session_state.chat_history.append({
                         "role": "assistant",
                         "content": answer
@@ -525,4 +733,6 @@ if st.session_state.extracted_text.strip():
 
                 except Exception as error:
 
-                    st.error(f"Chat failed: {error}")
+                    st.error(
+                        f"Chat failed: {error}"
+                    )

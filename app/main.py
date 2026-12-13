@@ -25,16 +25,19 @@ from app.token_utils import estimate_tokens
 # ===================================
 
 TOP_K = 3
-
 FETCH_K = 10
-
 MAX_CHUNKS = 5
-
 MAX_SUBQUERIES = 3
 
 CONTEXT_TOKEN_BUDGET = 1800
 
 DEFAULT_LAMBDA = 0.8
+
+SINGLE_QUERY_THRESHOLD = 0.30
+MULTI_QUERY_THRESHOLD = 0.35
+
+SINGLE_RERANK_THRESHOLD = -6.0
+MULTI_RERANK_THRESHOLD = -5.0
 
 
 # ===================================
@@ -52,7 +55,6 @@ def clean_text(text):
         line = " ".join(line.split())
 
         if line:
-
             cleaned_lines.append(line)
 
     return "\n".join(cleaned_lines)
@@ -584,26 +586,41 @@ if st.session_state.extracted_text.strip():
             [
                 "Standard Similarity Search",
                 "MMR",
-                "Multi-Query MMR"
+                "Multi-Query MMR",
+                "Cross-Encoder",
+                "Multi-Query Cross-Encoder"
             ],
-            index=2,
+            index=4,
             key="retrieval_strategy"
         )
+
+        # ===================================
+        # STRATEGY FLAGS
+        # ===================================
 
         use_mmr = retrieval_strategy in [
             "MMR",
             "Multi-Query MMR"
         ]
 
-        use_multi_query = (
-            retrieval_strategy == "Multi-Query MMR"
-        )
+        use_multi_query = retrieval_strategy in [
+            "Multi-Query MMR",
+            "Multi-Query Cross-Encoder"
+        ]
 
-        # Separate threshold settings for
-        # single-query and multi-query retrieval
+        use_reranker = retrieval_strategy in [
+            "Cross-Encoder",
+            "Multi-Query Cross-Encoder"
+        ]
+
+        # ===================================
+        # SEMANTIC THRESHOLD
+        # ===================================
 
         default_min_score = (
-            0.35 if use_multi_query else 0.30
+            MULTI_QUERY_THRESHOLD
+            if use_multi_query
+            else SINGLE_QUERY_THRESHOLD
         )
 
         min_score = st.slider(
@@ -624,20 +641,73 @@ if st.session_state.extracted_text.strip():
             "but may exclude relevant information."
         )
 
-        lambda_mult = st.slider(
-            "Relevance-diversity balance",
-            min_value=0.0,
-            max_value=1.0,
-            value=DEFAULT_LAMBDA,
-            step=0.05,
-            disabled=not use_mmr,
-            key="mmr_lambda"
+        # ===================================
+        # MMR CONFIGURATION
+        # ===================================
+
+        lambda_mult = DEFAULT_LAMBDA
+
+        if use_mmr:
+
+            lambda_mult = st.slider(
+                "Relevance-diversity balance",
+                min_value=0.0,
+                max_value=1.0,
+                value=DEFAULT_LAMBDA,
+                step=0.05,
+                key="mmr_lambda"
+            )
+
+            st.caption(
+                "Lower lambda favors diversity; "
+                "higher lambda favors relevance."
+            )
+
+        # ===================================
+        # CROSS-ENCODER CONFIGURATION
+        # ===================================
+
+        rerank_threshold = (
+            MULTI_RERANK_THRESHOLD
+            if use_multi_query
+            else SINGLE_RERANK_THRESHOLD
         )
 
-        st.caption(
-            "Lower lambda favors diversity; "
-            "higher lambda favors relevance."
-        )
+        if use_reranker:
+
+            rerank_threshold = st.slider(
+                "Cross-encoder relevance threshold",
+                min_value=-12.0,
+                max_value=10.0,
+                value=rerank_threshold,
+                step=0.5,
+                key=(
+                    "multi_query_rerank_threshold"
+                    if use_multi_query
+                    else "single_query_rerank_threshold"
+                )
+            )
+
+            st.caption(
+                "Higher reranking thresholds apply "
+                "stricter relevance filtering. "
+                "These scores are not probabilities."
+            )
+
+            st.info(
+                "Cross-encoder reranking evaluates "
+                "the relationship between each search "
+                "query and its retrieved candidate chunks."
+            )
+
+            st.caption(
+                f"Candidate pool: {FETCH_K} | "
+                f"Top K per query: {TOP_K}"
+            )
+
+        # ===================================
+        # MULTI-QUERY CONFIGURATION
+        # ===================================
 
         if use_multi_query:
 
@@ -649,6 +719,12 @@ if st.session_state.extracted_text.strip():
             st.caption(
                 f"Maximum subqueries: {MAX_SUBQUERIES} | "
                 f"Maximum final chunks: {MAX_CHUNKS}"
+            )
+
+        else:
+
+            st.caption(
+                f"Maximum final chunks: {TOP_K}"
             )
 
         st.caption(
@@ -794,6 +870,21 @@ if st.session_state.extracted_text.strip():
                     )
 
                     print(
+                        "Multi-query enabled:",
+                        use_multi_query
+                    )
+
+                    print(
+                        "MMR enabled:",
+                        use_mmr
+                    )
+
+                    print(
+                        "Cross-encoder enabled:",
+                        use_reranker
+                    )
+
+                    print(
                         "Top K per query:",
                         TOP_K
                     )
@@ -825,6 +916,18 @@ if st.session_state.extracted_text.strip():
                             lambda_mult
                         )
 
+                    if use_reranker:
+
+                        print(
+                            "Cross-encoder candidate pool:",
+                            FETCH_K
+                        )
+
+                        print(
+                            "Reranking threshold:",
+                            rerank_threshold
+                        )
+
                     # ===================================
                     # UNIFIED RETRIEVAL PIPELINE
                     # ===================================
@@ -845,7 +948,9 @@ if st.session_state.extracted_text.strip():
                         max_chunks=max_final_chunks,
                         context_token_budget=(
                             CONTEXT_TOKEN_BUDGET
-                        )
+                        ),
+                        use_reranker=use_reranker,
+                        rerank_threshold=rerank_threshold
                     )
 
                     # ===================================
@@ -925,6 +1030,22 @@ if st.session_state.extracted_text.strip():
                                 "Similarity score:",
                                 result["score"]
                             )
+
+                            # Cross-encoder metadata
+
+                            if "rerank_score" in result:
+
+                                print(
+                                    "Rerank score:",
+                                    result["rerank_score"]
+                                )
+
+                            if "rerank_scores" in result:
+
+                                print(
+                                    "Per-query rerank scores:",
+                                    result["rerank_scores"]
+                                )
 
                             print(
                                 "Matched queries:",

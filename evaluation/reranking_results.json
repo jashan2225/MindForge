@@ -1,0 +1,3210 @@
+{
+    "configuration": {
+        "top_k": 3,
+        "fetch_k": 10,
+        "max_chunks": 5,
+        "max_subqueries": 3,
+        "semantic_threshold": 0.3,
+        "multi_query_threshold": 0.35,
+        "rerank_threshold": -5.0,
+        "lambda_mult": 0.8,
+        "context_token_budget": 1800
+    },
+    "model_loading_time": 1.2786529999866616,
+    "total_questions": 13,
+    "completed_questions": 13,
+    "failed_questions": [],
+    "summary": {
+        "Standard": {
+            "questions_evaluated": 13,
+            "answerable_questions": 10,
+            "unanswerable_questions": 3,
+            "mean_precision": 0.85,
+            "mean_recall": 1.0,
+            "mrr": 1.0,
+            "complete_coverage_rate": 1,
+            "false_positive_rate": 0.3333333333333333,
+            "correct_rejection_rate": 0.6666666666666666,
+            "average_context_tokens": 185.84615384615384,
+            "average_retrieved_chunks": 1.5384615384615385,
+            "average_retrieval_time": 0.0234728230705234,
+            "average_decomposition_time": 0.0,
+            "average_total_time": 0.0234728230705234,
+            "mean_question_f1": 0.8966666666666667,
+            "f1": 0.9189189189189189,
+            "average_reranking_time": 0.0,
+            "average_candidate_recall": null
+        },
+        "MMR": {
+            "questions_evaluated": 13,
+            "answerable_questions": 10,
+            "unanswerable_questions": 3,
+            "mean_precision": 0.85,
+            "mean_recall": 1.0,
+            "mrr": 1.0,
+            "complete_coverage_rate": 1,
+            "false_positive_rate": 0.3333333333333333,
+            "correct_rejection_rate": 0.6666666666666666,
+            "average_context_tokens": 185.84615384615384,
+            "average_retrieved_chunks": 1.5384615384615385,
+            "average_retrieval_time": 0.02761750769479057,
+            "average_decomposition_time": 0.0,
+            "average_total_time": 0.02761750769479057,
+            "mean_question_f1": 0.8966666666666667,
+            "f1": 0.9189189189189189,
+            "average_reranking_time": 0.0,
+            "average_candidate_recall": null
+        },
+        "Multi-Query MMR": {
+            "questions_evaluated": 13,
+            "answerable_questions": 10,
+            "unanswerable_questions": 3,
+            "mean_precision": 0.95,
+            "mean_recall": 1.0,
+            "mrr": 1.0,
+            "complete_coverage_rate": 1,
+            "false_positive_rate": 0.3333333333333333,
+            "correct_rejection_rate": 0.6666666666666666,
+            "average_context_tokens": 147.30769230769232,
+            "average_retrieved_chunks": 1.2307692307692308,
+            "average_retrieval_time": 0.03964229999557854,
+            "average_decomposition_time": 0.5698209692334506,
+            "average_total_time": 0.609463269229029,
+            "mean_question_f1": 0.9666666666666667,
+            "f1": 0.9743589743589743,
+            "average_reranking_time": 0.0,
+            "average_candidate_recall": null
+        },
+        "Cross-Encoder": {
+            "questions_evaluated": 13,
+            "answerable_questions": 10,
+            "unanswerable_questions": 3,
+            "mean_precision": 0.85,
+            "mean_recall": 1.0,
+            "mrr": 1.0,
+            "complete_coverage_rate": 1,
+            "false_positive_rate": 0.3333333333333333,
+            "correct_rejection_rate": 0.6666666666666666,
+            "average_context_tokens": 185.84615384615384,
+            "average_retrieved_chunks": 1.5384615384615385,
+            "average_retrieval_time": 0.019225838459813252,
+            "average_decomposition_time": 0.0,
+            "average_total_time": 0.06583535384449463,
+            "mean_question_f1": 0.8966666666666667,
+            "f1": 0.9189189189189189,
+            "average_reranking_time": 0.046525361542500414,
+            "average_candidate_recall": 1.0
+        },
+        "Filtered Cross-Encoder": {
+            "questions_evaluated": 13,
+            "answerable_questions": 10,
+            "unanswerable_questions": 3,
+            "mean_precision": 1.0,
+            "mean_recall": 0.9666666666666667,
+            "mrr": 1.0,
+            "complete_coverage_rate": 0.9,
+            "false_positive_rate": 0,
+            "correct_rejection_rate": 1,
+            "average_context_tokens": 120.76923076923077,
+            "average_retrieved_chunks": 1,
+            "average_retrieval_time": 0.019225838459813252,
+            "average_decomposition_time": 0.0,
+            "average_total_time": 0.06725115385219957,
+            "mean_question_f1": 0.98,
+            "f1": 0.983050847457627,
+            "average_reranking_time": 0.046525361542500414,
+            "average_candidate_recall": 1.0
+        },
+        "Multi-Query Cross-Encoder": {
+            "questions_evaluated": 13,
+            "answerable_questions": 10,
+            "unanswerable_questions": 3,
+            "mean_precision": 1.0,
+            "mean_recall": 1.0,
+            "mrr": 1.0,
+            "complete_coverage_rate": 1,
+            "false_positive_rate": 0,
+            "correct_rejection_rate": 1,
+            "average_context_tokens": 130.07692307692307,
+            "average_retrieved_chunks": 1.0769230769230769,
+            "average_retrieval_time": 0.026284376931681227,
+            "average_decomposition_time": 0.5698209692334506,
+            "average_total_time": 0.6388343846282134,
+            "mean_question_f1": 1.0,
+            "f1": 1.0,
+            "average_reranking_time": 0.04266299231004758,
+            "average_candidate_recall": 1.0
+        }
+    },
+    "question_results": [
+        {
+            "id": "q01",
+            "question": "What is linear regression?",
+            "type": "simple",
+            "expected_pages": [
+                1
+            ],
+            "subqueries": [
+                "What is linear regression?"
+            ],
+            "strategies": {
+                "Standard": {
+                    "retrieved_pages": [
+                        1
+                    ],
+                    "relevant_pages": [
+                        1
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 127,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.014143099979264662,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.014143099979264662,
+                    "chunk_ids": [
+                        1
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "MMR": {
+                    "retrieved_pages": [
+                        1
+                    ],
+                    "relevant_pages": [
+                        1
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 127,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.011447600001702085,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.011447600001702085,
+                    "chunk_ids": [
+                        1
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        1
+                    ],
+                    "relevant_pages": [
+                        1
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 127,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.010893500002566725,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0002868000010494143,
+                    "selection_time": 0.0,
+                    "total_time": 0.01118030000361614,
+                    "chunk_ids": [
+                        1
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Cross-Encoder": {
+                    "retrieved_pages": [
+                        1
+                    ],
+                    "relevant_pages": [
+                        1
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 127,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.011027400003513321,
+                    "reranking_time": 0.02097079998929985,
+                    "decomposition_time": 0.0,
+                    "selection_time": 7.660000119358301e-05,
+                    "total_time": 0.03207479999400675,
+                    "chunk_ids": [
+                        1
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        1
+                    ]
+                },
+                "Filtered Cross-Encoder": {
+                    "retrieved_pages": [
+                        1
+                    ],
+                    "relevant_pages": [
+                        1
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 127,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.011027400003513321,
+                    "reranking_time": 0.02097079998929985,
+                    "decomposition_time": 0.0,
+                    "selection_time": 5.729999975301325e-05,
+                    "total_time": 0.03205549999256618,
+                    "chunk_ids": [
+                        1
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        1
+                    ]
+                },
+                "Multi-Query Cross-Encoder": {
+                    "retrieved_pages": [
+                        1
+                    ],
+                    "relevant_pages": [
+                        1
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 127,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.012595500011229888,
+                    "reranking_time": 0.02231449997634627,
+                    "decomposition_time": 0.0002868000010494143,
+                    "selection_time": 7.079998613335192e-05,
+                    "total_time": 0.03526759997475892,
+                    "chunk_ids": [
+                        1
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        1
+                    ]
+                }
+            },
+            "single_query_scores": [
+                {
+                    "chunk_id": 1,
+                    "page": 1,
+                    "chunk": "Controlled evaluation corpus 1 MindForge | Retrieval benchmark 01 / Linear regression Linear regression predicts a continuous numerical target by fitting a linear relationship between input features and the target. Ordinary least squares minimizes the sum of squared residuals between observed and predicted values. A housing price model can use floor area as a predictor. Outliers can strongly influence the fitted coefficients, and a linear model may underfit nonlinear relationships.",
+                    "score": 0.48301470279693604,
+                    "rerank_score": 5.379402160644531
+                }
+            ],
+            "multi_query_scores": [
+                {
+                    "query": "What is linear regression?",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 1,
+                            "page": 1,
+                            "chunk": "Controlled evaluation corpus 1 MindForge | Retrieval benchmark 01 / Linear regression Linear regression predicts a continuous numerical target by fitting a linear relationship between input features and the target. Ordinary least squares minimizes the sum of squared residuals between observed and predicted values. A housing price model can use floor area as a predictor. Outliers can strongly influence the fitted coefficients, and a linear model may underfit nonlinear relationships.",
+                            "score": 0.48301470279693604,
+                            "rerank_score": 5.379402160644531
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q02",
+            "question": "How does DBSCAN identify noise?",
+            "type": "simple",
+            "expected_pages": [
+                7
+            ],
+            "subqueries": [
+                "How does DBSCAN identify noise?"
+            ],
+            "strategies": {
+                "Standard": {
+                    "retrieved_pages": [
+                        7
+                    ],
+                    "relevant_pages": [
+                        7
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 112,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.013015299977269024,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.013015299977269024,
+                    "chunk_ids": [
+                        7
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "MMR": {
+                    "retrieved_pages": [
+                        7
+                    ],
+                    "relevant_pages": [
+                        7
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 112,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.01160239998716861,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.01160239998716861,
+                    "chunk_ids": [
+                        7
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        7
+                    ],
+                    "relevant_pages": [
+                        7
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 112,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.012991099996725097,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 3.850000211969018e-05,
+                    "selection_time": 0.0,
+                    "total_time": 0.013029599998844787,
+                    "chunk_ids": [
+                        7
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Cross-Encoder": {
+                    "retrieved_pages": [
+                        7
+                    ],
+                    "relevant_pages": [
+                        7
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 112,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.011425300006521866,
+                    "reranking_time": 0.02456640001037158,
+                    "decomposition_time": 0.0,
+                    "selection_time": 6.829999620094895e-05,
+                    "total_time": 0.036060000013094395,
+                    "chunk_ids": [
+                        7
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        7
+                    ]
+                },
+                "Filtered Cross-Encoder": {
+                    "retrieved_pages": [
+                        7
+                    ],
+                    "relevant_pages": [
+                        7
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 112,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.011425300006521866,
+                    "reranking_time": 0.02456640001037158,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.01881810001214035,
+                    "total_time": 0.054809800029033795,
+                    "chunk_ids": [
+                        7
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        7
+                    ]
+                },
+                "Multi-Query Cross-Encoder": {
+                    "retrieved_pages": [
+                        7
+                    ],
+                    "relevant_pages": [
+                        7
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 112,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.026314100017771125,
+                    "reranking_time": 0.04273650000686757,
+                    "decomposition_time": 3.850000211969018e-05,
+                    "selection_time": 6.620000931434333e-05,
+                    "total_time": 0.06915530003607273,
+                    "chunk_ids": [
+                        7
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        7
+                    ]
+                }
+            },
+            "single_query_scores": [
+                {
+                    "chunk_id": 7,
+                    "page": 7,
+                    "chunk": "Controlled evaluation corpus 7 MindForge | Retrieval benchmark 07 / DBSCAN DBSCAN groups observations in dense regions using a neighborhood radius epsilon and a minimum number of points. Core points have sufficiently populated neighborhoods; points outside clusters may be labeled noise. DBSCAN can discover irregularly shaped clusters without specifying their number. It can struggle when cluster densities vary substantially.",
+                    "score": 0.6059595346450806,
+                    "rerank_score": 7.126865386962891
+                }
+            ],
+            "multi_query_scores": [
+                {
+                    "query": "How does DBSCAN identify noise?",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 7,
+                            "page": 7,
+                            "chunk": "Controlled evaluation corpus 7 MindForge | Retrieval benchmark 07 / DBSCAN DBSCAN groups observations in dense regions using a neighborhood radius epsilon and a minimum number of points. Core points have sufficiently populated neighborhoods; points outside clusters may be labeled noise. DBSCAN can discover irregularly shaped clusters without specifying their number. It can struggle when cluster densities vary substantially.",
+                            "score": 0.6059595346450806,
+                            "rerank_score": 7.126865386962891
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q03",
+            "question": "What is the formula for F1-score?",
+            "type": "simple",
+            "expected_pages": [
+                9
+            ],
+            "subqueries": [
+                "What is the formula for F1-score?"
+            ],
+            "strategies": {
+                "Standard": {
+                    "retrieved_pages": [
+                        9
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 121,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.03027200000360608,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.03027200000360608,
+                    "chunk_ids": [
+                        9
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "MMR": {
+                    "retrieved_pages": [
+                        9
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 121,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.03784930001711473,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.03784930001711473,
+                    "chunk_ids": [
+                        9
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        9
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 121,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.024114899977575988,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 4.4199987314641476e-05,
+                    "selection_time": 0.0,
+                    "total_time": 0.02415909996489063,
+                    "chunk_ids": [
+                        9
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Cross-Encoder": {
+                    "retrieved_pages": [
+                        9
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 121,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.019223100011004135,
+                    "reranking_time": 0.028712900006212294,
+                    "decomposition_time": 0.0,
+                    "selection_time": 5.2499992307275534e-05,
+                    "total_time": 0.047988500009523705,
+                    "chunk_ids": [
+                        9
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        9
+                    ]
+                },
+                "Filtered Cross-Encoder": {
+                    "retrieved_pages": [
+                        9
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 121,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.019223100011004135,
+                    "reranking_time": 0.028712900006212294,
+                    "decomposition_time": 0.0,
+                    "selection_time": 4.3100008042529225e-05,
+                    "total_time": 0.04797910002525896,
+                    "chunk_ids": [
+                        9
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        9
+                    ]
+                },
+                "Multi-Query Cross-Encoder": {
+                    "retrieved_pages": [
+                        9
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 121,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.012527300015790388,
+                    "reranking_time": 0.024331299995537847,
+                    "decomposition_time": 4.4199987314641476e-05,
+                    "selection_time": 5.880001117475331e-05,
+                    "total_time": 0.03696160000981763,
+                    "chunk_ids": [
+                        9
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        9
+                    ]
+                }
+            },
+            "single_query_scores": [
+                {
+                    "chunk_id": 9,
+                    "page": 9,
+                    "chunk": "Controlled evaluation corpus 9 MindForge | Retrieval benchmark 09 / Classification metrics Precision equals TP / (TP + FP), the fraction of predicted positives that are truly positive. Recall equals TP / (TP + FN), the fraction of actual positives that are detected. F1-score is the harmonic mean of precision and recall: 2 * precision * recall / (precision + recall). Precision matters when false alarms are costly; recall matters when missed positives are costly.",
+                    "score": 0.4137367010116577,
+                    "rerank_score": 6.893719673156738
+                }
+            ],
+            "multi_query_scores": [
+                {
+                    "query": "What is the formula for F1-score?",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 9,
+                            "page": 9,
+                            "chunk": "Controlled evaluation corpus 9 MindForge | Retrieval benchmark 09 / Classification metrics Precision equals TP / (TP + FP), the fraction of predicted positives that are truly positive. Recall equals TP / (TP + FN), the fraction of actual positives that are detected. F1-score is the harmonic mean of precision and recall: 2 * precision * recall / (precision + recall). Precision matters when false alarms are costly; recall matters when missed positives are costly.",
+                            "score": 0.4137367010116577,
+                            "rerank_score": 6.893719673156738
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q04",
+            "question": "Compare linear regression and logistic regression.",
+            "type": "multi",
+            "expected_pages": [
+                1,
+                2
+            ],
+            "subqueries": [
+                "Linear regression working, applications and limitations",
+                "Logistic regression working, applications and limitations"
+            ],
+            "strategies": {
+                "Standard": {
+                    "retrieved_pages": [
+                        2,
+                        1
+                    ],
+                    "relevant_pages": [
+                        1,
+                        2
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 250,
+                    "retrieved_chunks": 2,
+                    "f1": 1.0,
+                    "retrieval_time": 0.039711999997962266,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.039711999997962266,
+                    "chunk_ids": [
+                        2,
+                        1
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "MMR": {
+                    "retrieved_pages": [
+                        2,
+                        1
+                    ],
+                    "relevant_pages": [
+                        1,
+                        2
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 250,
+                    "retrieved_chunks": 2,
+                    "f1": 1.0,
+                    "retrieval_time": 0.02330850000726059,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.02330850000726059,
+                    "chunk_ids": [
+                        2,
+                        1
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        1,
+                        2
+                    ],
+                    "relevant_pages": [
+                        1,
+                        2
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 250,
+                    "retrieved_chunks": 2,
+                    "f1": 1.0,
+                    "retrieval_time": 0.041347699996549636,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 1.3512158000085037,
+                    "selection_time": 0.0,
+                    "total_time": 1.3925635000050534,
+                    "chunk_ids": [
+                        1,
+                        2
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Cross-Encoder": {
+                    "retrieved_pages": [
+                        2,
+                        1
+                    ],
+                    "relevant_pages": [
+                        1,
+                        2
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 250,
+                    "retrieved_chunks": 2,
+                    "f1": 1.0,
+                    "retrieval_time": 0.020310199994128197,
+                    "reranking_time": 0.08291290001943707,
+                    "decomposition_time": 0.0,
+                    "selection_time": 7.369997911155224e-05,
+                    "total_time": 0.10329679999267682,
+                    "chunk_ids": [
+                        2,
+                        1
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        2,
+                        1
+                    ]
+                },
+                "Filtered Cross-Encoder": {
+                    "retrieved_pages": [
+                        2,
+                        1
+                    ],
+                    "relevant_pages": [
+                        1,
+                        2
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 250,
+                    "retrieved_chunks": 2,
+                    "f1": 1.0,
+                    "retrieval_time": 0.020310199994128197,
+                    "reranking_time": 0.08291290001943707,
+                    "decomposition_time": 0.0,
+                    "selection_time": 5.210001836530864e-05,
+                    "total_time": 0.10327520003193058,
+                    "chunk_ids": [
+                        2,
+                        1
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        2,
+                        1
+                    ]
+                },
+                "Multi-Query Cross-Encoder": {
+                    "retrieved_pages": [
+                        1,
+                        2
+                    ],
+                    "relevant_pages": [
+                        1,
+                        2
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 250,
+                    "retrieved_chunks": 2,
+                    "f1": 1.0,
+                    "retrieval_time": 0.03316990000894293,
+                    "reranking_time": 0.046943599969381467,
+                    "decomposition_time": 1.3512158000085037,
+                    "selection_time": 0.00012159999459981918,
+                    "total_time": 1.431450899981428,
+                    "chunk_ids": [
+                        1,
+                        2
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        1,
+                        2
+                    ]
+                }
+            },
+            "single_query_scores": [
+                {
+                    "chunk_id": 2,
+                    "page": 2,
+                    "chunk": "Controlled evaluation corpus 2 MindForge | Retrieval benchmark 02 / Logistic regression Logistic regression estimates the probability of a class. Binary logistic regression applies the sigmoid function to a linear score, producing a probability between zero and one. A threshold converts the probability into a class prediction, such as spam or not spam. Training commonly minimizes binary cross-entropy. A linear decision boundary may be inadequate for complex patterns.",
+                    "score": 0.3900321125984192,
+                    "rerank_score": 3.440577507019043
+                },
+                {
+                    "chunk_id": 1,
+                    "page": 1,
+                    "chunk": "Controlled evaluation corpus 1 MindForge | Retrieval benchmark 01 / Linear regression Linear regression predicts a continuous numerical target by fitting a linear relationship between input features and the target. Ordinary least squares minimizes the sum of squared residuals between observed and predicted values. A housing price model can use floor area as a predictor. Outliers can strongly influence the fitted coefficients, and a linear model may underfit nonlinear relationships.",
+                    "score": 0.32442402839660645,
+                    "rerank_score": 0.4687054753303528
+                }
+            ],
+            "multi_query_scores": [
+                {
+                    "query": "Linear regression working, applications and limitations",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 1,
+                            "page": 1,
+                            "chunk": "Controlled evaluation corpus 1 MindForge | Retrieval benchmark 01 / Linear regression Linear regression predicts a continuous numerical target by fitting a linear relationship between input features and the target. Ordinary least squares minimizes the sum of squared residuals between observed and predicted values. A housing price model can use floor area as a predictor. Outliers can strongly influence the fitted coefficients, and a linear model may underfit nonlinear relationships.",
+                            "score": 0.524185299873352,
+                            "rerank_score": -0.42365628480911255
+                        }
+                    ]
+                },
+                {
+                    "query": "Logistic regression working, applications and limitations",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 2,
+                            "page": 2,
+                            "chunk": "Controlled evaluation corpus 2 MindForge | Retrieval benchmark 02 / Logistic regression Logistic regression estimates the probability of a class. Binary logistic regression applies the sigmoid function to a linear score, producing a probability between zero and one. A threshold converts the probability into a class prediction, such as spam or not spam. Training commonly minimizes binary cross-entropy. A linear decision boundary may be inadequate for complex patterns.",
+                            "score": 0.504098653793335,
+                            "rerank_score": 0.2211064100265503
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q05",
+            "question": "Compare KNN, SVM and decision trees.",
+            "type": "multi",
+            "expected_pages": [
+                3,
+                4,
+                5
+            ],
+            "subqueries": [
+                "KNN algorithm, working, applications, pros and cons",
+                "SVM algorithm, working, applications, pros and cons",
+                "Decision tree algorithm, working, applications, pros and cons"
+            ],
+            "strategies": {
+                "Standard": {
+                    "retrieved_pages": [
+                        5,
+                        3,
+                        4
+                    ],
+                    "relevant_pages": [
+                        3,
+                        4,
+                        5
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 349,
+                    "retrieved_chunks": 3,
+                    "f1": 1.0,
+                    "retrieval_time": 0.018230399989988655,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.018230399989988655,
+                    "chunk_ids": [
+                        5,
+                        3,
+                        4
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "MMR": {
+                    "retrieved_pages": [
+                        5,
+                        3,
+                        4
+                    ],
+                    "relevant_pages": [
+                        3,
+                        4,
+                        5
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 349,
+                    "retrieved_chunks": 3,
+                    "f1": 1.0,
+                    "retrieval_time": 0.03312279999954626,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.03312279999954626,
+                    "chunk_ids": [
+                        5,
+                        3,
+                        4
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        3,
+                        4,
+                        5
+                    ],
+                    "relevant_pages": [
+                        3,
+                        4,
+                        5
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 349,
+                    "retrieved_chunks": 3,
+                    "f1": 1.0,
+                    "retrieval_time": 0.08453459999873303,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 1.0110304999980144,
+                    "selection_time": 0.0,
+                    "total_time": 1.0955650999967474,
+                    "chunk_ids": [
+                        3,
+                        4,
+                        5
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Cross-Encoder": {
+                    "retrieved_pages": [
+                        4,
+                        5,
+                        3
+                    ],
+                    "relevant_pages": [
+                        3,
+                        4,
+                        5
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 349,
+                    "retrieved_chunks": 3,
+                    "f1": 1.0,
+                    "retrieval_time": 0.023934800003189594,
+                    "reranking_time": 0.12100779998581856,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.00010770000517368317,
+                    "total_time": 0.14505029999418184,
+                    "chunk_ids": [
+                        4,
+                        5,
+                        3
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        5,
+                        3,
+                        4,
+                        2,
+                        6,
+                        10
+                    ]
+                },
+                "Filtered Cross-Encoder": {
+                    "retrieved_pages": [
+                        4,
+                        5
+                    ],
+                    "relevant_pages": [
+                        4,
+                        5
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [
+                        3
+                    ],
+                    "precision": 1.0,
+                    "recall": 0.6666666666666666,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": false,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 228,
+                    "retrieved_chunks": 2,
+                    "f1": 0.8,
+                    "retrieval_time": 0.023934800003189594,
+                    "reranking_time": 0.12100779998581856,
+                    "decomposition_time": 0.0,
+                    "selection_time": 5.9399986639618874e-05,
+                    "total_time": 0.14500199997564778,
+                    "chunk_ids": [
+                        4,
+                        5
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        5,
+                        3,
+                        4,
+                        2,
+                        6,
+                        10
+                    ]
+                },
+                "Multi-Query Cross-Encoder": {
+                    "retrieved_pages": [
+                        3,
+                        4,
+                        5
+                    ],
+                    "relevant_pages": [
+                        3,
+                        4,
+                        5
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 349,
+                    "retrieved_chunks": 3,
+                    "f1": 1.0,
+                    "retrieval_time": 0.04045040000346489,
+                    "reranking_time": 0.06761749999714084,
+                    "decomposition_time": 1.0110304999980144,
+                    "selection_time": 7.590002496726811e-05,
+                    "total_time": 1.1191743000235874,
+                    "chunk_ids": [
+                        3,
+                        4,
+                        5
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        3,
+                        4,
+                        5
+                    ]
+                }
+            },
+            "single_query_scores": [
+                {
+                    "chunk_id": 4,
+                    "page": 4,
+                    "chunk": "Controlled evaluation corpus 4 MindForge | Retrieval benchmark 04 / Support vector machines A support vector machine (SVM) seeks a separating decision boundary with a large margin between classes. Support vectors are training observations that determine the boundary. Kernels allow nonlinear decision boundaries. SVMs can be used for text classification. Training may become expensive on large datasets, and kernel parameters require tuning.",
+                    "score": 0.5087993144989014,
+                    "rerank_score": -0.9583030343055725
+                },
+                {
+                    "chunk_id": 5,
+                    "page": 5,
+                    "chunk": "Controlled evaluation corpus 5 MindForge | Retrieval benchmark 05 / Decision trees A decision tree recursively splits observations according to feature conditions. Classification trees can select splits using Gini impurity or information gain. A leaf supplies a prediction. Trees can model nonlinear relationships and are easy to interpret when small. Deep trees can overfit; pruning or limiting depth can improve generalization.",
+                    "score": 0.5215835571289062,
+                    "rerank_score": -1.3920331001281738
+                },
+                {
+                    "chunk_id": 3,
+                    "page": 3,
+                    "chunk": "Controlled evaluation corpus 3 MindForge | Retrieval benchmark 03 / K-nearest neighbors K-nearest neighbors (KNN) classifies a new observation using the majority class among its k nearest training observations. Distance measures such as Euclidean distance determine the neighbors. Feature scaling matters because large numerical ranges can dominate distances. Prediction can be expensive for large datasets. KNN can classify handwritten digits using image features.",
+                    "score": 0.5119386911392212,
+                    "rerank_score": -5.210935592651367
+                },
+                {
+                    "chunk_id": 2,
+                    "page": 2,
+                    "chunk": "Controlled evaluation corpus 2 MindForge | Retrieval benchmark 02 / Logistic regression Logistic regression estimates the probability of a class. Binary logistic regression applies the sigmoid function to a linear score, producing a probability between zero and one. A threshold converts the probability into a class prediction, such as spam or not spam. Training commonly minimizes binary cross-entropy. A linear decision boundary may be inadequate for complex patterns.",
+                    "score": 0.3833850026130676,
+                    "rerank_score": -11.011445999145508
+                },
+                {
+                    "chunk_id": 10,
+                    "page": 10,
+                    "chunk": "Controlled evaluation corpus 10 MindForge | Retrieval benchmark 10 / Neural networks A neural network combines layers of parameterized operations. Each dense layer computes weighted sums and typically applies an activation function. Nonlinear activations allow networks to represent complex relationships. Training adjusts parameters to reduce a loss function. Neural networks can classify images or predict numerical values. Large networks can require substantial training data and computation.",
+                    "score": 0.32401806116104126,
+                    "rerank_score": -11.384160041809082
+                },
+                {
+                    "chunk_id": 6,
+                    "page": 6,
+                    "chunk": "Controlled evaluation corpus 6 MindForge | Retrieval benchmark 06 / K-means clustering K-means partitions observations into k clusters by alternating assignment to the nearest centroid and recalculation of centroids as cluster means. It minimizes within-cluster squared distances. The number of clusters must be chosen in advance. It is sensitive to initialization, outliers and feature scaling, and works best for roughly compact clusters.",
+                    "score": 0.3635517358779907,
+                    "rerank_score": -11.459030151367188
+                }
+            ],
+            "multi_query_scores": [
+                {
+                    "query": "KNN algorithm, working, applications, pros and cons",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 3,
+                            "page": 3,
+                            "chunk": "Controlled evaluation corpus 3 MindForge | Retrieval benchmark 03 / K-nearest neighbors K-nearest neighbors (KNN) classifies a new observation using the majority class among its k nearest training observations. Distance measures such as Euclidean distance determine the neighbors. Feature scaling matters because large numerical ranges can dominate distances. Prediction can be expensive for large datasets. KNN can classify handwritten digits using image features.",
+                            "score": 0.5532094836235046,
+                            "rerank_score": -2.538330316543579
+                        }
+                    ]
+                },
+                {
+                    "query": "SVM algorithm, working, applications, pros and cons",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 4,
+                            "page": 4,
+                            "chunk": "Controlled evaluation corpus 4 MindForge | Retrieval benchmark 04 / Support vector machines A support vector machine (SVM) seeks a separating decision boundary with a large margin between classes. Support vectors are training observations that determine the boundary. Kernels allow nonlinear decision boundaries. SVMs can be used for text classification. Training may become expensive on large datasets, and kernel parameters require tuning.",
+                            "score": 0.5731673240661621,
+                            "rerank_score": 0.5083274245262146
+                        }
+                    ]
+                },
+                {
+                    "query": "Decision tree algorithm, working, applications, pros and cons",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 5,
+                            "page": 5,
+                            "chunk": "Controlled evaluation corpus 5 MindForge | Retrieval benchmark 05 / Decision trees A decision tree recursively splits observations according to feature conditions. Classification trees can select splits using Gini impurity or information gain. A leaf supplies a prediction. Trees can model nonlinear relationships and are easy to interpret when small. Deep trees can overfit; pruning or limiting depth can improve generalization.",
+                            "score": 0.4934733510017395,
+                            "rerank_score": -2.322023868560791
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q06",
+            "question": "Compare K-means and DBSCAN and their limitations.",
+            "type": "multi",
+            "expected_pages": [
+                6,
+                7
+            ],
+            "subqueries": [
+                "K-means clustering algorithm, its working principles, applications, and limitations",
+                "DBSCAN clustering algorithm, its working principles, applications, and limitations"
+            ],
+            "strategies": {
+                "Standard": {
+                    "retrieved_pages": [
+                        7,
+                        6,
+                        3
+                    ],
+                    "relevant_pages": [
+                        6,
+                        7
+                    ],
+                    "irrelevant_pages": [
+                        3
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.6666666666666666,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 349,
+                    "retrieved_chunks": 3,
+                    "f1": 0.8,
+                    "retrieval_time": 0.04525599998305552,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.04525599998305552,
+                    "chunk_ids": [
+                        7,
+                        6,
+                        3
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "MMR": {
+                    "retrieved_pages": [
+                        7,
+                        6,
+                        3
+                    ],
+                    "relevant_pages": [
+                        6,
+                        7
+                    ],
+                    "irrelevant_pages": [
+                        3
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.6666666666666666,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 349,
+                    "retrieved_chunks": 3,
+                    "f1": 0.8,
+                    "retrieval_time": 0.09477029999834485,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.09477029999834485,
+                    "chunk_ids": [
+                        7,
+                        6,
+                        3
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        6,
+                        7
+                    ],
+                    "relevant_pages": [
+                        6,
+                        7
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 227,
+                    "retrieved_chunks": 2,
+                    "f1": 1.0,
+                    "retrieval_time": 0.07512409999617375,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 1.0047864000080153,
+                    "selection_time": 0.0,
+                    "total_time": 1.079910500004189,
+                    "chunk_ids": [
+                        6,
+                        7
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Cross-Encoder": {
+                    "retrieved_pages": [
+                        6,
+                        7,
+                        3
+                    ],
+                    "relevant_pages": [
+                        6,
+                        7
+                    ],
+                    "irrelevant_pages": [
+                        3
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.6666666666666666,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 349,
+                    "retrieved_chunks": 3,
+                    "f1": 0.8,
+                    "retrieval_time": 0.015820200002053753,
+                    "reranking_time": 0.044832500017946586,
+                    "decomposition_time": 0.0,
+                    "selection_time": 6.619998021051288e-05,
+                    "total_time": 0.06071890000021085,
+                    "chunk_ids": [
+                        6,
+                        7,
+                        3
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        7,
+                        6,
+                        3
+                    ]
+                },
+                "Filtered Cross-Encoder": {
+                    "retrieved_pages": [
+                        6,
+                        7
+                    ],
+                    "relevant_pages": [
+                        6,
+                        7
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 227,
+                    "retrieved_chunks": 2,
+                    "f1": 1.0,
+                    "retrieval_time": 0.015820200002053753,
+                    "reranking_time": 0.044832500017946586,
+                    "decomposition_time": 0.0,
+                    "selection_time": 3.440000000409782e-05,
+                    "total_time": 0.060687100020004436,
+                    "chunk_ids": [
+                        6,
+                        7
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        7,
+                        6,
+                        3
+                    ]
+                },
+                "Multi-Query Cross-Encoder": {
+                    "retrieved_pages": [
+                        6,
+                        7
+                    ],
+                    "relevant_pages": [
+                        6,
+                        7
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 227,
+                    "retrieved_chunks": 2,
+                    "f1": 1.0,
+                    "retrieval_time": 0.026288900000508875,
+                    "reranking_time": 0.06834770002751611,
+                    "decomposition_time": 1.0047864000080153,
+                    "selection_time": 5.879998207092285e-05,
+                    "total_time": 1.0994818000181112,
+                    "chunk_ids": [
+                        6,
+                        7
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        6,
+                        7
+                    ]
+                }
+            },
+            "single_query_scores": [
+                {
+                    "chunk_id": 6,
+                    "page": 6,
+                    "chunk": "Controlled evaluation corpus 6 MindForge | Retrieval benchmark 06 / K-means clustering K-means partitions observations into k clusters by alternating assignment to the nearest centroid and recalculation of centroids as cluster means. It minimizes within-cluster squared distances. The number of clusters must be chosen in advance. It is sensitive to initialization, outliers and feature scaling, and works best for roughly compact clusters.",
+                    "score": 0.5322511196136475,
+                    "rerank_score": -3.4776105880737305
+                },
+                {
+                    "chunk_id": 7,
+                    "page": 7,
+                    "chunk": "Controlled evaluation corpus 7 MindForge | Retrieval benchmark 07 / DBSCAN DBSCAN groups observations in dense regions using a neighborhood radius epsilon and a minimum number of points. Core points have sufficiently populated neighborhoods; points outside clusters may be labeled noise. DBSCAN can discover irregularly shaped clusters without specifying their number. It can struggle when cluster densities vary substantially.",
+                    "score": 0.676506757736206,
+                    "rerank_score": -4.736738204956055
+                },
+                {
+                    "chunk_id": 3,
+                    "page": 3,
+                    "chunk": "Controlled evaluation corpus 3 MindForge | Retrieval benchmark 03 / K-nearest neighbors K-nearest neighbors (KNN) classifies a new observation using the majority class among its k nearest training observations. Distance measures such as Euclidean distance determine the neighbors. Feature scaling matters because large numerical ranges can dominate distances. Prediction can be expensive for large datasets. KNN can classify handwritten digits using image features.",
+                    "score": 0.3427767753601074,
+                    "rerank_score": -9.853111267089844
+                }
+            ],
+            "multi_query_scores": [
+                {
+                    "query": "K-means clustering algorithm, its working principles, applications, and limitations",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 6,
+                            "page": 6,
+                            "chunk": "Controlled evaluation corpus 6 MindForge | Retrieval benchmark 06 / K-means clustering K-means partitions observations into k clusters by alternating assignment to the nearest centroid and recalculation of centroids as cluster means. It minimizes within-cluster squared distances. The number of clusters must be chosen in advance. It is sensitive to initialization, outliers and feature scaling, and works best for roughly compact clusters.",
+                            "score": 0.5633190870285034,
+                            "rerank_score": 4.226955413818359
+                        },
+                        {
+                            "chunk_id": 7,
+                            "page": 7,
+                            "chunk": "Controlled evaluation corpus 7 MindForge | Retrieval benchmark 07 / DBSCAN DBSCAN groups observations in dense regions using a neighborhood radius epsilon and a minimum number of points. Core points have sufficiently populated neighborhoods; points outside clusters may be labeled noise. DBSCAN can discover irregularly shaped clusters without specifying their number. It can struggle when cluster densities vary substantially.",
+                            "score": 0.37355321645736694,
+                            "rerank_score": -10.083086967468262
+                        }
+                    ]
+                },
+                {
+                    "query": "DBSCAN clustering algorithm, its working principles, applications, and limitations",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 7,
+                            "page": 7,
+                            "chunk": "Controlled evaluation corpus 7 MindForge | Retrieval benchmark 07 / DBSCAN DBSCAN groups observations in dense regions using a neighborhood radius epsilon and a minimum number of points. Core points have sufficiently populated neighborhoods; points outside clusters may be labeled noise. DBSCAN can discover irregularly shaped clusters without specifying their number. It can struggle when cluster densities vary substantially.",
+                            "score": 0.6748508214950562,
+                            "rerank_score": -0.2879493236541748
+                        },
+                        {
+                            "chunk_id": 6,
+                            "page": 6,
+                            "chunk": "Controlled evaluation corpus 6 MindForge | Retrieval benchmark 06 / K-means clustering K-means partitions observations into k clusters by alternating assignment to the nearest centroid and recalculation of centroids as cluster means. It minimizes within-cluster squared distances. The number of clusters must be chosen in advance. It is sensitive to initialization, outliers and feature scaling, and works best for roughly compact clusters.",
+                            "score": 0.3889562487602234,
+                            "rerank_score": -4.930706977844238
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q07",
+            "question": "Explain overfitting and how L2 regularization helps.",
+            "type": "simple",
+            "expected_pages": [
+                8
+            ],
+            "subqueries": [
+                "What is overfitting in machine learning?",
+                "How does L2 regularization help prevent overfitting?"
+            ],
+            "strategies": {
+                "Standard": {
+                    "retrieved_pages": [
+                        8
+                    ],
+                    "relevant_pages": [
+                        8
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 132,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.028471199999330565,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.028471199999330565,
+                    "chunk_ids": [
+                        8
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "MMR": {
+                    "retrieved_pages": [
+                        8
+                    ],
+                    "relevant_pages": [
+                        8
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 132,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.0350011000118684,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.0350011000118684,
+                    "chunk_ids": [
+                        8
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        8
+                    ],
+                    "relevant_pages": [
+                        8
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 132,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.04488479997962713,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.8757551000162493,
+                    "selection_time": 0.0,
+                    "total_time": 0.9206398999958765,
+                    "chunk_ids": [
+                        8
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Cross-Encoder": {
+                    "retrieved_pages": [
+                        8
+                    ],
+                    "relevant_pages": [
+                        8
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 132,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.02539049999904819,
+                    "reranking_time": 0.03219259998877533,
+                    "decomposition_time": 0.0,
+                    "selection_time": 7.660000119358301e-05,
+                    "total_time": 0.0576596999890171,
+                    "chunk_ids": [
+                        8
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        8
+                    ]
+                },
+                "Filtered Cross-Encoder": {
+                    "retrieved_pages": [
+                        8
+                    ],
+                    "relevant_pages": [
+                        8
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 132,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.02539049999904819,
+                    "reranking_time": 0.03219259998877533,
+                    "decomposition_time": 0.0,
+                    "selection_time": 5.629999213851988e-05,
+                    "total_time": 0.057639399979962036,
+                    "chunk_ids": [
+                        8
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        8
+                    ]
+                },
+                "Multi-Query Cross-Encoder": {
+                    "retrieved_pages": [
+                        8
+                    ],
+                    "relevant_pages": [
+                        8
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 132,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.02811660000588745,
+                    "reranking_time": 0.047456400003284216,
+                    "decomposition_time": 0.8757551000162493,
+                    "selection_time": 4.439998883754015e-05,
+                    "total_time": 0.9513725000142585,
+                    "chunk_ids": [
+                        8
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        8
+                    ]
+                }
+            },
+            "single_query_scores": [
+                {
+                    "chunk_id": 8,
+                    "page": 8,
+                    "chunk": "Controlled evaluation corpus 8 MindForge | Retrieval benchmark 08 / Overfitting and regularization Overfitting occurs when a model fits training-specific noise and generalizes poorly to unseen observations. A large gap between training and validation performance can indicate overfitting. L2 regularization adds a penalty proportional to the sum of squared model weights to the training objective. This discourages large weights and can improve generalization. Excessive regularization can cause underfitting.",
+                    "score": 0.5985777974128723,
+                    "rerank_score": 7.0603837966918945
+                }
+            ],
+            "multi_query_scores": [
+                {
+                    "query": "What is overfitting in machine learning?",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 8,
+                            "page": 8,
+                            "chunk": "Controlled evaluation corpus 8 MindForge | Retrieval benchmark 08 / Overfitting and regularization Overfitting occurs when a model fits training-specific noise and generalizes poorly to unseen observations. A large gap between training and validation performance can indicate overfitting. L2 regularization adds a penalty proportional to the sum of squared model weights to the training objective. This discourages large weights and can improve generalization. Excessive regularization can cause underfitting.",
+                            "score": 0.5138383507728577,
+                            "rerank_score": 2.79641056060791
+                        }
+                    ]
+                },
+                {
+                    "query": "How does L2 regularization help prevent overfitting?",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 8,
+                            "page": 8,
+                            "chunk": "Controlled evaluation corpus 8 MindForge | Retrieval benchmark 08 / Overfitting and regularization Overfitting occurs when a model fits training-specific noise and generalizes poorly to unseen observations. A large gap between training and validation performance can indicate overfitting. L2 regularization adds a penalty proportional to the sum of squared model weights to the training objective. This discourages large weights and can improve generalization. Excessive regularization can cause underfitting.",
+                            "score": 0.561742901802063,
+                            "rerank_score": 6.781167030334473
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q08",
+            "question": "Compare precision, recall and F1-score.",
+            "type": "multi",
+            "expected_pages": [
+                9
+            ],
+            "subqueries": [
+                "What is precision and how is it calculated?",
+                "What is recall and how is it calculated?",
+                "What is F1-score and how does it combine precision and recall?"
+            ],
+            "strategies": {
+                "Standard": {
+                    "retrieved_pages": [
+                        9,
+                        2,
+                        8
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [
+                        2,
+                        8
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.3333333333333333,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 377,
+                    "retrieved_chunks": 3,
+                    "f1": 0.5,
+                    "retrieval_time": 0.014415299985557795,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.014415299985557795,
+                    "chunk_ids": [
+                        9,
+                        2,
+                        8
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "MMR": {
+                    "retrieved_pages": [
+                        9,
+                        8,
+                        2
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [
+                        2,
+                        8
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.3333333333333333,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 377,
+                    "retrieved_chunks": 3,
+                    "f1": 0.5,
+                    "retrieval_time": 0.015354800008935854,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.015354800008935854,
+                    "chunk_ids": [
+                        9,
+                        8,
+                        2
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        9
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 121,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.07570789998862892,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 1.2062842000159435,
+                    "selection_time": 0.0,
+                    "total_time": 1.2819921000045724,
+                    "chunk_ids": [
+                        9
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Cross-Encoder": {
+                    "retrieved_pages": [
+                        9,
+                        2,
+                        8
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [
+                        2,
+                        8
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.3333333333333333,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 377,
+                    "retrieved_chunks": 3,
+                    "f1": 0.5,
+                    "retrieval_time": 0.02210689999628812,
+                    "reranking_time": 0.11167529999511316,
+                    "decomposition_time": 0.0,
+                    "selection_time": 9.819999104365706e-05,
+                    "total_time": 0.13388039998244494,
+                    "chunk_ids": [
+                        9,
+                        2,
+                        8
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        9,
+                        2,
+                        8,
+                        10,
+                        5
+                    ]
+                },
+                "Filtered Cross-Encoder": {
+                    "retrieved_pages": [
+                        9
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 121,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.02210689999628812,
+                    "reranking_time": 0.11167529999511316,
+                    "decomposition_time": 0.0,
+                    "selection_time": 4.710000939667225e-05,
+                    "total_time": 0.13382930000079796,
+                    "chunk_ids": [
+                        9
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        9,
+                        2,
+                        8,
+                        10,
+                        5
+                    ]
+                },
+                "Multi-Query Cross-Encoder": {
+                    "retrieved_pages": [
+                        9
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 121,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.044385200046235695,
+                    "reranking_time": 0.08407530002295971,
+                    "decomposition_time": 1.2062842000159435,
+                    "selection_time": 5.639999289996922e-05,
+                    "total_time": 1.3348011000780389,
+                    "chunk_ids": [
+                        9
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        9
+                    ]
+                }
+            },
+            "single_query_scores": [
+                {
+                    "chunk_id": 9,
+                    "page": 9,
+                    "chunk": "Controlled evaluation corpus 9 MindForge | Retrieval benchmark 09 / Classification metrics Precision equals TP / (TP + FP), the fraction of predicted positives that are truly positive. Recall equals TP / (TP + FN), the fraction of actual positives that are detected. F1-score is the harmonic mean of precision and recall: 2 * precision * recall / (precision + recall). Precision matters when false alarms are costly; recall matters when missed positives are costly.",
+                    "score": 0.7469046115875244,
+                    "rerank_score": 7.873960971832275
+                },
+                {
+                    "chunk_id": 2,
+                    "page": 2,
+                    "chunk": "Controlled evaluation corpus 2 MindForge | Retrieval benchmark 02 / Logistic regression Logistic regression estimates the probability of a class. Binary logistic regression applies the sigmoid function to a linear score, producing a probability between zero and one. A threshold converts the probability into a class prediction, such as spam or not spam. Training commonly minimizes binary cross-entropy. A linear decision boundary may be inadequate for complex patterns.",
+                    "score": 0.3581749200820923,
+                    "rerank_score": -10.77038860321045
+                },
+                {
+                    "chunk_id": 8,
+                    "page": 8,
+                    "chunk": "Controlled evaluation corpus 8 MindForge | Retrieval benchmark 08 / Overfitting and regularization Overfitting occurs when a model fits training-specific noise and generalizes poorly to unseen observations. A large gap between training and validation performance can indicate overfitting. L2 regularization adds a penalty proportional to the sum of squared model weights to the training objective. This discourages large weights and can improve generalization. Excessive regularization can cause underfitting.",
+                    "score": 0.3440037965774536,
+                    "rerank_score": -11.158121109008789
+                },
+                {
+                    "chunk_id": 10,
+                    "page": 10,
+                    "chunk": "Controlled evaluation corpus 10 MindForge | Retrieval benchmark 10 / Neural networks A neural network combines layers of parameterized operations. Each dense layer computes weighted sums and typically applies an activation function. Nonlinear activations allow networks to represent complex relationships. Training adjusts parameters to reduce a loss function. Neural networks can classify images or predict numerical values. Large networks can require substantial training data and computation.",
+                    "score": 0.3356664776802063,
+                    "rerank_score": -11.277364730834961
+                },
+                {
+                    "chunk_id": 5,
+                    "page": 5,
+                    "chunk": "Controlled evaluation corpus 5 MindForge | Retrieval benchmark 05 / Decision trees A decision tree recursively splits observations according to feature conditions. Classification trees can select splits using Gini impurity or information gain. A leaf supplies a prediction. Trees can model nonlinear relationships and are easy to interpret when small. Deep trees can overfit; pruning or limiting depth can improve generalization.",
+                    "score": 0.32696235179901123,
+                    "rerank_score": -11.328315734863281
+                }
+            ],
+            "multi_query_scores": [
+                {
+                    "query": "What is precision and how is it calculated?",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 9,
+                            "page": 9,
+                            "chunk": "Controlled evaluation corpus 9 MindForge | Retrieval benchmark 09 / Classification metrics Precision equals TP / (TP + FP), the fraction of predicted positives that are truly positive. Recall equals TP / (TP + FN), the fraction of actual positives that are detected. F1-score is the harmonic mean of precision and recall: 2 * precision * recall / (precision + recall). Precision matters when false alarms are costly; recall matters when missed positives are costly.",
+                            "score": 0.5098757743835449,
+                            "rerank_score": 2.8536465167999268
+                        }
+                    ]
+                },
+                {
+                    "query": "What is recall and how is it calculated?",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 9,
+                            "page": 9,
+                            "chunk": "Controlled evaluation corpus 9 MindForge | Retrieval benchmark 09 / Classification metrics Precision equals TP / (TP + FP), the fraction of predicted positives that are truly positive. Recall equals TP / (TP + FN), the fraction of actual positives that are detected. F1-score is the harmonic mean of precision and recall: 2 * precision * recall / (precision + recall). Precision matters when false alarms are costly; recall matters when missed positives are costly.",
+                            "score": 0.5425865054130554,
+                            "rerank_score": 1.9961388111114502
+                        }
+                    ]
+                },
+                {
+                    "query": "What is F1-score and how does it combine precision and recall?",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 9,
+                            "page": 9,
+                            "chunk": "Controlled evaluation corpus 9 MindForge | Retrieval benchmark 09 / Classification metrics Precision equals TP / (TP + FP), the fraction of predicted positives that are truly positive. Recall equals TP / (TP + FN), the fraction of actual positives that are detected. F1-score is the harmonic mean of precision and recall: 2 * precision * recall / (precision + recall). Precision matters when false alarms are costly; recall matters when missed positives are costly.",
+                            "score": 0.713634729385376,
+                            "rerank_score": 7.707958698272705
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q09",
+            "question": "Explain neural networks and backpropagation.",
+            "type": "partial",
+            "expected_pages": [
+                10
+            ],
+            "subqueries": [
+                "What are neural networks and how do they work?",
+                "What is backpropagation and how does it work in neural networks?"
+            ],
+            "strategies": {
+                "Standard": {
+                    "retrieved_pages": [
+                        10
+                    ],
+                    "relevant_pages": [
+                        10
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 129,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.021387399989180267,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.021387399989180267,
+                    "chunk_ids": [
+                        10
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "MMR": {
+                    "retrieved_pages": [
+                        10
+                    ],
+                    "relevant_pages": [
+                        10
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 129,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.013737200002651662,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.013737200002651662,
+                    "chunk_ids": [
+                        10
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        10
+                    ],
+                    "relevant_pages": [
+                        10
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 129,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.05714240000816062,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 1.0570025999913923,
+                    "selection_time": 0.0,
+                    "total_time": 1.114144999999553,
+                    "chunk_ids": [
+                        10
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Cross-Encoder": {
+                    "retrieved_pages": [
+                        10
+                    ],
+                    "relevant_pages": [
+                        10
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 129,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.0233783999865409,
+                    "reranking_time": 0.043960100010735914,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.00013339999713934958,
+                    "total_time": 0.06747189999441616,
+                    "chunk_ids": [
+                        10
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        10
+                    ]
+                },
+                "Filtered Cross-Encoder": {
+                    "retrieved_pages": [
+                        10
+                    ],
+                    "relevant_pages": [
+                        10
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 129,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.0233783999865409,
+                    "reranking_time": 0.043960100010735914,
+                    "decomposition_time": 0.0,
+                    "selection_time": 7.180002285167575e-05,
+                    "total_time": 0.06741030002012849,
+                    "chunk_ids": [
+                        10
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        10
+                    ]
+                },
+                "Multi-Query Cross-Encoder": {
+                    "retrieved_pages": [
+                        10
+                    ],
+                    "relevant_pages": [
+                        10
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 129,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.03560699999798089,
+                    "reranking_time": 0.057961000013165176,
+                    "decomposition_time": 1.0570025999913923,
+                    "selection_time": 6.160000339150429e-05,
+                    "total_time": 1.15063220000593,
+                    "chunk_ids": [
+                        10
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        10
+                    ]
+                }
+            },
+            "single_query_scores": [
+                {
+                    "chunk_id": 10,
+                    "page": 10,
+                    "chunk": "Controlled evaluation corpus 10 MindForge | Retrieval benchmark 10 / Neural networks A neural network combines layers of parameterized operations. Each dense layer computes weighted sums and typically applies an activation function. Nonlinear activations allow networks to represent complex relationships. Training adjusts parameters to reduce a loss function. Neural networks can classify images or predict numerical values. Large networks can require substantial training data and computation.",
+                    "score": 0.4398091435432434,
+                    "rerank_score": -1.5633357763290405
+                }
+            ],
+            "multi_query_scores": [
+                {
+                    "query": "What are neural networks and how do they work?",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 10,
+                            "page": 10,
+                            "chunk": "Controlled evaluation corpus 10 MindForge | Retrieval benchmark 10 / Neural networks A neural network combines layers of parameterized operations. Each dense layer computes weighted sums and typically applies an activation function. Nonlinear activations allow networks to represent complex relationships. Training adjusts parameters to reduce a loss function. Neural networks can classify images or predict numerical values. Large networks can require substantial training data and computation.",
+                            "score": 0.5335578918457031,
+                            "rerank_score": 5.405778408050537
+                        }
+                    ]
+                },
+                {
+                    "query": "What is backpropagation and how does it work in neural networks?",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 10,
+                            "page": 10,
+                            "chunk": "Controlled evaluation corpus 10 MindForge | Retrieval benchmark 10 / Neural networks A neural network combines layers of parameterized operations. Each dense layer computes weighted sums and typically applies an activation function. Nonlinear activations allow networks to represent complex relationships. Training adjusts parameters to reduce a loss function. Neural networks can classify images or predict numerical values. Large networks can require substantial training data and computation.",
+                            "score": 0.3587912917137146,
+                            "rerank_score": -3.537815570831299
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q10",
+            "question": "Explain logistic regression and random forests.",
+            "type": "partial",
+            "expected_pages": [
+                2
+            ],
+            "subqueries": [
+                "Explain logistic regression",
+                "Explain random forests"
+            ],
+            "strategies": {
+                "Standard": {
+                    "retrieved_pages": [
+                        2,
+                        5
+                    ],
+                    "relevant_pages": [
+                        2
+                    ],
+                    "irrelevant_pages": [
+                        5
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 235,
+                    "retrieved_chunks": 2,
+                    "f1": 0.6666666666666666,
+                    "retrieval_time": 0.01273750001564622,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.01273750001564622,
+                    "chunk_ids": [
+                        2,
+                        5
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "MMR": {
+                    "retrieved_pages": [
+                        2,
+                        5
+                    ],
+                    "relevant_pages": [
+                        2
+                    ],
+                    "irrelevant_pages": [
+                        5
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 235,
+                    "retrieved_chunks": 2,
+                    "f1": 0.6666666666666666,
+                    "retrieval_time": 0.0140026000153739,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.0140026000153739,
+                    "chunk_ids": [
+                        2,
+                        5
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        2,
+                        5
+                    ],
+                    "relevant_pages": [
+                        2
+                    ],
+                    "irrelevant_pages": [
+                        5
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 235,
+                    "retrieved_chunks": 2,
+                    "f1": 0.6666666666666666,
+                    "retrieval_time": 0.027257999987341464,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.9009666000201833,
+                    "selection_time": 0.0,
+                    "total_time": 0.9282246000075247,
+                    "chunk_ids": [
+                        2,
+                        5
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Cross-Encoder": {
+                    "retrieved_pages": [
+                        2,
+                        5
+                    ],
+                    "relevant_pages": [
+                        2
+                    ],
+                    "irrelevant_pages": [
+                        5
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 235,
+                    "retrieved_chunks": 2,
+                    "f1": 0.6666666666666666,
+                    "retrieval_time": 0.0114793999819085,
+                    "reranking_time": 0.036033500015037134,
+                    "decomposition_time": 0.0,
+                    "selection_time": 9.750001481734216e-05,
+                    "total_time": 0.04761040001176298,
+                    "chunk_ids": [
+                        2,
+                        5
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        2,
+                        5
+                    ]
+                },
+                "Filtered Cross-Encoder": {
+                    "retrieved_pages": [
+                        2
+                    ],
+                    "relevant_pages": [
+                        2
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 123,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.0114793999819085,
+                    "reranking_time": 0.036033500015037134,
+                    "decomposition_time": 0.0,
+                    "selection_time": 4.849999095313251e-05,
+                    "total_time": 0.04756139998789877,
+                    "chunk_ids": [
+                        2
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        2,
+                        5
+                    ]
+                },
+                "Multi-Query Cross-Encoder": {
+                    "retrieved_pages": [
+                        2
+                    ],
+                    "relevant_pages": [
+                        2
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 123,
+                    "retrieved_chunks": 1,
+                    "f1": 1.0,
+                    "retrieval_time": 0.03157609998015687,
+                    "reranking_time": 0.06621680001262575,
+                    "decomposition_time": 0.9009666000201833,
+                    "selection_time": 0.00010969999129883945,
+                    "total_time": 0.9988692000042647,
+                    "chunk_ids": [
+                        2
+                    ],
+                    "candidate_recall": 1.0,
+                    "candidate_pages": [
+                        2,
+                        5
+                    ]
+                }
+            },
+            "single_query_scores": [
+                {
+                    "chunk_id": 2,
+                    "page": 2,
+                    "chunk": "Controlled evaluation corpus 2 MindForge | Retrieval benchmark 02 / Logistic regression Logistic regression estimates the probability of a class. Binary logistic regression applies the sigmoid function to a linear score, producing a probability between zero and one. A threshold converts the probability into a class prediction, such as spam or not spam. Training commonly minimizes binary cross-entropy. A linear decision boundary may be inadequate for complex patterns.",
+                    "score": 0.4029315114021301,
+                    "rerank_score": -2.0120201110839844
+                },
+                {
+                    "chunk_id": 5,
+                    "page": 5,
+                    "chunk": "Controlled evaluation corpus 5 MindForge | Retrieval benchmark 05 / Decision trees A decision tree recursively splits observations according to feature conditions. Classification trees can select splits using Gini impurity or information gain. A leaf supplies a prediction. Trees can model nonlinear relationships and are easy to interpret when small. Deep trees can overfit; pruning or limiting depth can improve generalization.",
+                    "score": 0.36453336477279663,
+                    "rerank_score": -8.096040725708008
+                }
+            ],
+            "multi_query_scores": [
+                {
+                    "query": "Explain logistic regression",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 2,
+                            "page": 2,
+                            "chunk": "Controlled evaluation corpus 2 MindForge | Retrieval benchmark 02 / Logistic regression Logistic regression estimates the probability of a class. Binary logistic regression applies the sigmoid function to a linear score, producing a probability between zero and one. A threshold converts the probability into a class prediction, such as spam or not spam. Training commonly minimizes binary cross-entropy. A linear decision boundary may be inadequate for complex patterns.",
+                            "score": 0.49139776825904846,
+                            "rerank_score": 4.684850215911865
+                        }
+                    ]
+                },
+                {
+                    "query": "Explain random forests",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 5,
+                            "page": 5,
+                            "chunk": "Controlled evaluation corpus 5 MindForge | Retrieval benchmark 05 / Decision trees A decision tree recursively splits observations according to feature conditions. Classification trees can select splits using Gini impurity or information gain. A leaf supplies a prediction. Trees can model nonlinear relationships and are easy to interpret when small. Deep trees can overfit; pruning or limiting depth can improve generalization.",
+                            "score": 0.43312591314315796,
+                            "rerank_score": -7.698101997375488
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "q11",
+            "question": "What is the capital of France?",
+            "type": "unanswerable",
+            "expected_pages": [],
+            "subqueries": [
+                "What is the capital of France?"
+            ],
+            "strategies": {
+                "Standard": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "f1": null,
+                    "retrieval_time": 0.023920100007671863,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.023920100007671863,
+                    "chunk_ids": [],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "MMR": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "f1": null,
+                    "retrieval_time": 0.022279199998592958,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.022279199998592958,
+                    "chunk_ids": [],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "f1": null,
+                    "retrieval_time": 0.0219855000032112,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 5.259999306872487e-05,
+                    "selection_time": 0.0,
+                    "total_time": 0.022038099996279925,
+                    "chunk_ids": [],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Cross-Encoder": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "f1": null,
+                    "retrieval_time": 0.022963099996559322,
+                    "reranking_time": 2.600019797682762e-06,
+                    "decomposition_time": 0.0,
+                    "selection_time": 5.4599979193881154e-05,
+                    "total_time": 0.023020299995550886,
+                    "chunk_ids": [],
+                    "candidate_recall": null,
+                    "candidate_pages": []
+                },
+                "Filtered Cross-Encoder": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "f1": null,
+                    "retrieval_time": 0.022963099996559322,
+                    "reranking_time": 2.600019797682762e-06,
+                    "decomposition_time": 0.0,
+                    "selection_time": 2.3200002033263445e-05,
+                    "total_time": 0.022988900018390268,
+                    "chunk_ids": [],
+                    "candidate_recall": null,
+                    "candidate_pages": []
+                },
+                "Multi-Query Cross-Encoder": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "f1": null,
+                    "retrieval_time": 0.01467080001020804,
+                    "reranking_time": 2.400018274784088e-06,
+                    "decomposition_time": 5.259999306872487e-05,
+                    "selection_time": 3.4199998481199145e-05,
+                    "total_time": 0.014760000020032749,
+                    "chunk_ids": [],
+                    "candidate_recall": null,
+                    "candidate_pages": []
+                }
+            },
+            "single_query_scores": [],
+            "multi_query_scores": [
+                {
+                    "query": "What is the capital of France?",
+                    "scored_candidates": []
+                }
+            ]
+        },
+        {
+            "id": "q12",
+            "question": "Explain the architecture of a transformer.",
+            "type": "unanswerable",
+            "expected_pages": [],
+            "subqueries": [
+                "Explain the architecture of a transformer."
+            ],
+            "strategies": {
+                "Standard": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "f1": null,
+                    "retrieval_time": 0.01779569999780506,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.01779569999780506,
+                    "chunk_ids": [],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "MMR": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "f1": null,
+                    "retrieval_time": 0.016347299999324605,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.016347299999324605,
+                    "chunk_ids": [],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "f1": null,
+                    "retrieval_time": 0.014603499992517754,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 3.130000550299883e-05,
+                    "selection_time": 0.0,
+                    "total_time": 0.014634799998020753,
+                    "chunk_ids": [],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Cross-Encoder": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "f1": null,
+                    "retrieval_time": 0.013870099995983765,
+                    "reranking_time": 2.9999937396496534e-06,
+                    "decomposition_time": 0.0,
+                    "selection_time": 8.100000559352338e-05,
+                    "total_time": 0.013954099995316938,
+                    "chunk_ids": [],
+                    "candidate_recall": null,
+                    "candidate_pages": []
+                },
+                "Filtered Cross-Encoder": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "f1": null,
+                    "retrieval_time": 0.013870099995983765,
+                    "reranking_time": 2.9999937396496534e-06,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0001545000122860074,
+                    "total_time": 0.014027600002009422,
+                    "chunk_ids": [],
+                    "candidate_recall": null,
+                    "candidate_pages": []
+                },
+                "Multi-Query Cross-Encoder": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "f1": null,
+                    "retrieval_time": 0.021690200024750084,
+                    "reranking_time": 3.3999967854470015e-06,
+                    "decomposition_time": 3.130000550299883e-05,
+                    "selection_time": 5.2099989261478186e-05,
+                    "total_time": 0.021777000016300008,
+                    "chunk_ids": [],
+                    "candidate_recall": null,
+                    "candidate_pages": []
+                }
+            },
+            "single_query_scores": [],
+            "multi_query_scores": [
+                {
+                    "query": "Explain the architecture of a transformer.",
+                    "scored_candidates": []
+                }
+            ]
+        },
+        {
+            "id": "q13",
+            "question": "Explain random forests.",
+            "type": "unanswerable",
+            "expected_pages": [],
+            "subqueries": [
+                "Explain random forests."
+            ],
+            "strategies": {
+                "Standard": {
+                    "retrieved_pages": [
+                        5,
+                        2
+                    ],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [
+                        2,
+                        5
+                    ],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": true,
+                    "correct_rejection": false,
+                    "context_tokens": 235,
+                    "retrieved_chunks": 2,
+                    "f1": null,
+                    "retrieval_time": 0.025790699990466237,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.025790699990466237,
+                    "chunk_ids": [
+                        5,
+                        2
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "MMR": {
+                    "retrieved_pages": [
+                        5,
+                        2
+                    ],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [
+                        2,
+                        5
+                    ],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": true,
+                    "correct_rejection": false,
+                    "context_tokens": 235,
+                    "retrieved_chunks": 2,
+                    "f1": null,
+                    "retrieval_time": 0.030204499984392896,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.0,
+                    "total_time": 0.030204499984392896,
+                    "chunk_ids": [
+                        5,
+                        2
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        5
+                    ],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [
+                        5
+                    ],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": true,
+                    "correct_rejection": false,
+                    "context_tokens": 112,
+                    "retrieved_chunks": 1,
+                    "f1": null,
+                    "retrieval_time": 0.02476190001470968,
+                    "reranking_time": 0.0,
+                    "decomposition_time": 0.0001779999874997884,
+                    "selection_time": 0.0,
+                    "total_time": 0.02493990000220947,
+                    "chunk_ids": [
+                        5
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": null
+                },
+                "Cross-Encoder": {
+                    "retrieved_pages": [
+                        5,
+                        2
+                    ],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [
+                        2,
+                        5
+                    ],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": true,
+                    "correct_rejection": false,
+                    "context_tokens": 235,
+                    "retrieved_chunks": 2,
+                    "f1": null,
+                    "retrieval_time": 0.029006500000832602,
+                    "reranking_time": 0.05795930000022054,
+                    "decomposition_time": 0.0,
+                    "selection_time": 0.00010770000517368317,
+                    "total_time": 0.08707350000622682,
+                    "chunk_ids": [
+                        5,
+                        2
+                    ],
+                    "candidate_recall": null,
+                    "candidate_pages": [
+                        5,
+                        2
+                    ]
+                },
+                "Filtered Cross-Encoder": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "f1": null,
+                    "retrieval_time": 0.029006500000832602,
+                    "reranking_time": 0.05795930000022054,
+                    "decomposition_time": 0.0,
+                    "selection_time": 3.359999391250312e-05,
+                    "total_time": 0.08699939999496564,
+                    "chunk_ids": [],
+                    "candidate_recall": null,
+                    "candidate_pages": [
+                        5,
+                        2
+                    ]
+                },
+                "Multi-Query Cross-Encoder": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "f1": null,
+                    "retrieval_time": 0.01430489998892881,
+                    "reranking_time": 0.02661249999073334,
+                    "decomposition_time": 0.0001779999874997884,
+                    "selection_time": 4.810001701116562e-05,
+                    "total_time": 0.041143499984173104,
+                    "chunk_ids": [],
+                    "candidate_recall": null,
+                    "candidate_pages": [
+                        5
+                    ]
+                }
+            },
+            "single_query_scores": [
+                {
+                    "chunk_id": 5,
+                    "page": 5,
+                    "chunk": "Controlled evaluation corpus 5 MindForge | Retrieval benchmark 05 / Decision trees A decision tree recursively splits observations according to feature conditions. Classification trees can select splits using Gini impurity or information gain. A leaf supplies a prediction. Trees can model nonlinear relationships and are easy to interpret when small. Deep trees can overfit; pruning or limiting depth can improve generalization.",
+                    "score": 0.45750829577445984,
+                    "rerank_score": -7.22656774520874
+                },
+                {
+                    "chunk_id": 2,
+                    "page": 2,
+                    "chunk": "Controlled evaluation corpus 2 MindForge | Retrieval benchmark 02 / Logistic regression Logistic regression estimates the probability of a class. Binary logistic regression applies the sigmoid function to a linear score, producing a probability between zero and one. A threshold converts the probability into a class prediction, such as spam or not spam. Training commonly minimizes binary cross-entropy. A linear decision boundary may be inadequate for complex patterns.",
+                    "score": 0.3024592995643616,
+                    "rerank_score": -11.347917556762695
+                }
+            ],
+            "multi_query_scores": [
+                {
+                    "query": "Explain random forests.",
+                    "scored_candidates": [
+                        {
+                            "chunk_id": 5,
+                            "page": 5,
+                            "chunk": "Controlled evaluation corpus 5 MindForge | Retrieval benchmark 05 / Decision trees A decision tree recursively splits observations according to feature conditions. Classification trees can select splits using Gini impurity or information gain. A leaf supplies a prediction. Trees can model nonlinear relationships and are easy to interpret when small. Deep trees can overfit; pruning or limiting depth can improve generalization.",
+                            "score": 0.45750829577445984,
+                            "rerank_score": -7.226568222045898
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

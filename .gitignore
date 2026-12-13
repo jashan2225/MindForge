@@ -25,3 +25,6 @@ private/
 
 # Legacy experimental scripts
 check_models.py
+
+# Evaluation debug logs
+evaluation/*_log.txt

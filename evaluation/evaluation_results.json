@@ -1,0 +1,1891 @@
+{
+    "configuration": {
+        "min_score": 0.3,
+        "lambda_mult": 0.8,
+        "fetch_k": 10,
+        "context_token_budget": 1800
+    },
+    "total_questions": 12,
+    "completed_questions": 12,
+    "failed_questions": [],
+    "summary": {
+        "Standard Top 3": {
+            "questions_evaluated": 12,
+            "answerable_questions": 10,
+            "unanswerable_questions": 2,
+            "mean_precision": 0.85,
+            "mean_recall": 1.0,
+            "mrr": 1.0,
+            "complete_coverage_rate": 1,
+            "false_positive_rate": 0,
+            "correct_rejection_rate": 1,
+            "average_context_tokens": 181.75,
+            "average_retrieved_chunks": 1.5,
+            "average_retrieval_time": 0.021617058332291588,
+            "average_decomposition_time": 0.0,
+            "average_total_time": 0.021617058332291588
+        },
+        "MMR Top 3": {
+            "questions_evaluated": 12,
+            "answerable_questions": 10,
+            "unanswerable_questions": 2,
+            "mean_precision": 0.85,
+            "mean_recall": 1.0,
+            "mrr": 1.0,
+            "complete_coverage_rate": 1,
+            "false_positive_rate": 0,
+            "correct_rejection_rate": 1,
+            "average_context_tokens": 181.75,
+            "average_retrieved_chunks": 1.5,
+            "average_retrieval_time": 0.02234854166696702,
+            "average_decomposition_time": 0.0,
+            "average_total_time": 0.02234854166696702
+        },
+        "MMR Top 5": {
+            "questions_evaluated": 12,
+            "answerable_questions": 10,
+            "unanswerable_questions": 2,
+            "mean_precision": 0.7966666666666666,
+            "mean_recall": 1.0,
+            "mrr": 1.0,
+            "complete_coverage_rate": 1,
+            "false_positive_rate": 0,
+            "correct_rejection_rate": 1,
+            "average_context_tokens": 221.83333333333334,
+            "average_retrieved_chunks": 1.8333333333333333,
+            "average_retrieval_time": 0.01636234166896126,
+            "average_decomposition_time": 0.0,
+            "average_total_time": 0.01636234166896126
+        },
+        "Multi-Query MMR": {
+            "questions_evaluated": 12,
+            "answerable_questions": 10,
+            "unanswerable_questions": 2,
+            "mean_precision": 0.8416666666666667,
+            "mean_recall": 1.0,
+            "mrr": 1.0,
+            "complete_coverage_rate": 1,
+            "false_positive_rate": 0,
+            "correct_rejection_rate": 1,
+            "average_context_tokens": 191.08333333333334,
+            "average_retrieved_chunks": 1.5833333333333333,
+            "average_retrieval_time": 0.027220399996925455,
+            "average_decomposition_time": 0.6082768916724793,
+            "average_total_time": 0.6354972916694047
+        }
+    },
+    "summary_by_question_type": {
+        "multi": {
+            "Standard Top 3": {
+                "questions_evaluated": 4,
+                "answerable_questions": 4,
+                "unanswerable_questions": 0,
+                "mean_precision": 0.75,
+                "mean_recall": 1.0,
+                "mrr": 1.0,
+                "complete_coverage_rate": 1,
+                "false_positive_rate": null,
+                "correct_rejection_rate": null,
+                "average_context_tokens": 331.25,
+                "average_retrieved_chunks": 2.75,
+                "average_retrieval_time": 0.028016274998662993,
+                "average_decomposition_time": 0.0,
+                "average_total_time": 0.028016274998662993
+            },
+            "MMR Top 3": {
+                "questions_evaluated": 4,
+                "answerable_questions": 4,
+                "unanswerable_questions": 0,
+                "mean_precision": 0.75,
+                "mean_recall": 1.0,
+                "mrr": 1.0,
+                "complete_coverage_rate": 1,
+                "false_positive_rate": null,
+                "correct_rejection_rate": null,
+                "average_context_tokens": 331.25,
+                "average_retrieved_chunks": 2.75,
+                "average_retrieval_time": 0.0301372000030824,
+                "average_decomposition_time": 0.0,
+                "average_total_time": 0.0301372000030824
+            },
+            "MMR Top 5": {
+                "questions_evaluated": 4,
+                "answerable_questions": 4,
+                "unanswerable_questions": 0,
+                "mean_precision": 0.6166666666666667,
+                "mean_recall": 1.0,
+                "mrr": 1.0,
+                "complete_coverage_rate": 1,
+                "false_positive_rate": null,
+                "correct_rejection_rate": null,
+                "average_context_tokens": 451.5,
+                "average_retrieved_chunks": 3.75,
+                "average_retrieval_time": 0.016768125002272427,
+                "average_decomposition_time": 0.0,
+                "average_total_time": 0.016768125002272427
+            },
+            "Multi-Query MMR": {
+                "questions_evaluated": 4,
+                "answerable_questions": 4,
+                "unanswerable_questions": 0,
+                "mean_precision": 0.7291666666666666,
+                "mean_recall": 1.0,
+                "mrr": 1.0,
+                "complete_coverage_rate": 1,
+                "false_positive_rate": null,
+                "correct_rejection_rate": null,
+                "average_context_tokens": 359.25,
+                "average_retrieved_chunks": 3,
+                "average_retrieval_time": 0.04002712499641348,
+                "average_decomposition_time": 1.1264402000088012,
+                "average_total_time": 1.1664673250052147
+            }
+        },
+        "partial": {
+            "Standard Top 3": {
+                "questions_evaluated": 2,
+                "answerable_questions": 2,
+                "unanswerable_questions": 0,
+                "mean_precision": 0.75,
+                "mean_recall": 1.0,
+                "mrr": 1.0,
+                "complete_coverage_rate": 1,
+                "false_positive_rate": null,
+                "correct_rejection_rate": null,
+                "average_context_tokens": 182,
+                "average_retrieved_chunks": 1.5,
+                "average_retrieval_time": 0.02260060000116937,
+                "average_decomposition_time": 0.0,
+                "average_total_time": 0.02260060000116937
+            },
+            "MMR Top 3": {
+                "questions_evaluated": 2,
+                "answerable_questions": 2,
+                "unanswerable_questions": 0,
+                "mean_precision": 0.75,
+                "mean_recall": 1.0,
+                "mrr": 1.0,
+                "complete_coverage_rate": 1,
+                "false_positive_rate": null,
+                "correct_rejection_rate": null,
+                "average_context_tokens": 182,
+                "average_retrieved_chunks": 1.5,
+                "average_retrieval_time": 0.031031100006657653,
+                "average_decomposition_time": 0.0,
+                "average_total_time": 0.031031100006657653
+            },
+            "MMR Top 5": {
+                "questions_evaluated": 2,
+                "answerable_questions": 2,
+                "unanswerable_questions": 0,
+                "mean_precision": 0.75,
+                "mean_recall": 1.0,
+                "mrr": 1.0,
+                "complete_coverage_rate": 1,
+                "false_positive_rate": null,
+                "correct_rejection_rate": null,
+                "average_context_tokens": 182,
+                "average_retrieved_chunks": 1.5,
+                "average_retrieval_time": 0.016792800000985153,
+                "average_decomposition_time": 0.0,
+                "average_total_time": 0.016792800000985153
+            },
+            "Multi-Query MMR": {
+                "questions_evaluated": 2,
+                "answerable_questions": 2,
+                "unanswerable_questions": 0,
+                "mean_precision": 0.75,
+                "mean_recall": 1.0,
+                "mrr": 1.0,
+                "complete_coverage_rate": 1,
+                "false_positive_rate": null,
+                "correct_rejection_rate": null,
+                "average_context_tokens": 182,
+                "average_retrieved_chunks": 1.5,
+                "average_retrieval_time": 0.029004199997871183,
+                "average_decomposition_time": 0.8934929500101134,
+                "average_total_time": 0.9224971500079846
+            }
+        },
+        "simple": {
+            "Standard Top 3": {
+                "questions_evaluated": 4,
+                "answerable_questions": 4,
+                "unanswerable_questions": 0,
+                "mean_precision": 1.0,
+                "mean_recall": 1.0,
+                "mrr": 1.0,
+                "complete_coverage_rate": 1,
+                "false_positive_rate": null,
+                "correct_rejection_rate": null,
+                "average_context_tokens": 123,
+                "average_retrieved_chunks": 1,
+                "average_retrieval_time": 0.01827314999536611,
+                "average_decomposition_time": 0.0,
+                "average_total_time": 0.01827314999536611
+            },
+            "MMR Top 3": {
+                "questions_evaluated": 4,
+                "answerable_questions": 4,
+                "unanswerable_questions": 0,
+                "mean_precision": 1.0,
+                "mean_recall": 1.0,
+                "mrr": 1.0,
+                "complete_coverage_rate": 1,
+                "false_positive_rate": null,
+                "correct_rejection_rate": null,
+                "average_context_tokens": 123,
+                "average_retrieved_chunks": 1,
+                "average_retrieval_time": 0.014572849991964176,
+                "average_decomposition_time": 0.0,
+                "average_total_time": 0.014572849991964176
+            },
+            "MMR Top 5": {
+                "questions_evaluated": 4,
+                "answerable_questions": 4,
+                "unanswerable_questions": 0,
+                "mean_precision": 1.0,
+                "mean_recall": 1.0,
+                "mrr": 1.0,
+                "complete_coverage_rate": 1,
+                "false_positive_rate": null,
+                "correct_rejection_rate": null,
+                "average_context_tokens": 123,
+                "average_retrieved_chunks": 1,
+                "average_retrieval_time": 0.015745225005957764,
+                "average_decomposition_time": 0.0,
+                "average_total_time": 0.015745225005957764
+            },
+            "Multi-Query MMR": {
+                "questions_evaluated": 4,
+                "answerable_questions": 4,
+                "unanswerable_questions": 0,
+                "mean_precision": 1.0,
+                "mean_recall": 1.0,
+                "mrr": 1.0,
+                "complete_coverage_rate": 1,
+                "false_positive_rate": null,
+                "correct_rejection_rate": null,
+                "average_context_tokens": 123,
+                "average_retrieved_chunks": 1,
+                "average_retrieval_time": 0.019190650004020426,
+                "average_decomposition_time": 0.25152947500464506,
+                "average_total_time": 0.2707201250086655
+            }
+        },
+        "unanswerable": {
+            "Standard Top 3": {
+                "questions_evaluated": 2,
+                "answerable_questions": 0,
+                "unanswerable_questions": 2,
+                "mean_precision": null,
+                "mean_recall": null,
+                "mrr": null,
+                "complete_coverage_rate": null,
+                "false_positive_rate": 0,
+                "correct_rejection_rate": 1,
+                "average_context_tokens": 0,
+                "average_retrieved_chunks": 0,
+                "average_retrieval_time": 0.014522900004521944,
+                "average_decomposition_time": 0.0,
+                "average_total_time": 0.014522900004521944
+            },
+            "MMR Top 3": {
+                "questions_evaluated": 2,
+                "answerable_questions": 0,
+                "unanswerable_questions": 2,
+                "mean_precision": null,
+                "mean_recall": null,
+                "mrr": null,
+                "complete_coverage_rate": null,
+                "false_positive_rate": 0,
+                "correct_rejection_rate": 1,
+                "average_context_tokens": 0,
+                "average_retrieved_chunks": 0,
+                "average_retrieval_time": 0.013640050005051307,
+                "average_decomposition_time": 0.0,
+                "average_total_time": 0.013640050005051307
+            },
+            "MMR Top 5": {
+                "questions_evaluated": 2,
+                "answerable_questions": 0,
+                "unanswerable_questions": 2,
+                "mean_precision": null,
+                "mean_recall": null,
+                "mrr": null,
+                "complete_coverage_rate": null,
+                "false_positive_rate": 0,
+                "correct_rejection_rate": 1,
+                "average_context_tokens": 0,
+                "average_retrieved_chunks": 0,
+                "average_retrieval_time": 0.01635454999632202,
+                "average_decomposition_time": 0.0,
+                "average_total_time": 0.01635454999632202
+            },
+            "Multi-Query MMR": {
+                "questions_evaluated": 2,
+                "answerable_questions": 0,
+                "unanswerable_questions": 2,
+                "mean_precision": null,
+                "mean_recall": null,
+                "mrr": null,
+                "complete_coverage_rate": null,
+                "false_positive_rate": 0,
+                "correct_rejection_rate": 1,
+                "average_context_tokens": 0,
+                "average_retrieved_chunks": 0,
+                "average_retrieval_time": 0.015882649982813746,
+                "average_decomposition_time": 0.000229049997869879,
+                "average_total_time": 0.016111699980683625
+            }
+        }
+    },
+    "question_results": [
+        {
+            "id": "q01",
+            "question": "What is linear regression?",
+            "type": "simple",
+            "expected_pages": [
+                1
+            ],
+            "subqueries": [
+                "What is linear regression?"
+            ],
+            "strategies": {
+                "Standard Top 3": {
+                    "retrieved_pages": [
+                        1
+                    ],
+                    "relevant_pages": [
+                        1
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 127,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.013566599984187633,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.013566599984187633,
+                    "chunk_ids": [
+                        1
+                    ],
+                    "search_queries": [
+                        "What is linear regression?"
+                    ]
+                },
+                "MMR Top 3": {
+                    "retrieved_pages": [
+                        1
+                    ],
+                    "relevant_pages": [
+                        1
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 127,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.015098500007297844,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.015098500007297844,
+                    "chunk_ids": [
+                        1
+                    ],
+                    "search_queries": [
+                        "What is linear regression?"
+                    ]
+                },
+                "MMR Top 5": {
+                    "retrieved_pages": [
+                        1
+                    ],
+                    "relevant_pages": [
+                        1
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 127,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.015505299990763888,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.015505299990763888,
+                    "chunk_ids": [
+                        1
+                    ],
+                    "search_queries": [
+                        "What is linear regression?"
+                    ]
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        1
+                    ],
+                    "relevant_pages": [
+                        1
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 127,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.016182699997443706,
+                    "decomposition_time": 0.0007086000114213675,
+                    "total_time": 0.016891300008865073,
+                    "chunk_ids": [
+                        1
+                    ],
+                    "search_queries": [
+                        "What is linear regression?"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "q02",
+            "question": "How does DBSCAN identify noise?",
+            "type": "simple",
+            "expected_pages": [
+                7
+            ],
+            "subqueries": [
+                "How does DBSCAN identify noise?"
+            ],
+            "strategies": {
+                "Standard Top 3": {
+                    "retrieved_pages": [
+                        7
+                    ],
+                    "relevant_pages": [
+                        7
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 112,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.0168441999994684,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.0168441999994684,
+                    "chunk_ids": [
+                        7
+                    ],
+                    "search_queries": [
+                        "How does DBSCAN identify noise?"
+                    ]
+                },
+                "MMR Top 3": {
+                    "retrieved_pages": [
+                        7
+                    ],
+                    "relevant_pages": [
+                        7
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 112,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.015388699976028875,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.015388699976028875,
+                    "chunk_ids": [
+                        7
+                    ],
+                    "search_queries": [
+                        "How does DBSCAN identify noise?"
+                    ]
+                },
+                "MMR Top 5": {
+                    "retrieved_pages": [
+                        7
+                    ],
+                    "relevant_pages": [
+                        7
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 112,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.013808399991830811,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.013808399991830811,
+                    "chunk_ids": [
+                        7
+                    ],
+                    "search_queries": [
+                        "How does DBSCAN identify noise?"
+                    ]
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        7
+                    ],
+                    "relevant_pages": [
+                        7
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 112,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.016175299999304116,
+                    "decomposition_time": 0.0002691000117920339,
+                    "total_time": 0.01644440001109615,
+                    "chunk_ids": [
+                        7
+                    ],
+                    "search_queries": [
+                        "How does DBSCAN identify noise?"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "q03",
+            "question": "What is the formula for F1-score?",
+            "type": "simple",
+            "expected_pages": [
+                9
+            ],
+            "subqueries": [
+                "What is the formula for F1-score?"
+            ],
+            "strategies": {
+                "Standard Top 3": {
+                    "retrieved_pages": [
+                        9
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 121,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.019050100003369153,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.019050100003369153,
+                    "chunk_ids": [
+                        9
+                    ],
+                    "search_queries": [
+                        "What is the formula for F1-score?"
+                    ]
+                },
+                "MMR Top 3": {
+                    "retrieved_pages": [
+                        9
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 121,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.013314899988472462,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.013314899988472462,
+                    "chunk_ids": [
+                        9
+                    ],
+                    "search_queries": [
+                        "What is the formula for F1-score?"
+                    ]
+                },
+                "MMR Top 5": {
+                    "retrieved_pages": [
+                        9
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 121,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.01631990002351813,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.01631990002351813,
+                    "chunk_ids": [
+                        9
+                    ],
+                    "search_queries": [
+                        "What is the formula for F1-score?"
+                    ]
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        9
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 121,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.014744100015377626,
+                    "decomposition_time": 0.0003479000006336719,
+                    "total_time": 0.015092000016011298,
+                    "chunk_ids": [
+                        9
+                    ],
+                    "search_queries": [
+                        "What is the formula for F1-score?"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "q04",
+            "question": "Compare linear regression and logistic regression.",
+            "type": "multi",
+            "expected_pages": [
+                1,
+                2
+            ],
+            "subqueries": [
+                "Linear regression working, applications and limitations",
+                "Logistic regression working, applications and limitations"
+            ],
+            "strategies": {
+                "Standard Top 3": {
+                    "retrieved_pages": [
+                        2,
+                        1
+                    ],
+                    "relevant_pages": [
+                        1,
+                        2
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 250,
+                    "retrieved_chunks": 2,
+                    "retrieval_time": 0.02113370000733994,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.02113370000733994,
+                    "chunk_ids": [
+                        2,
+                        1
+                    ],
+                    "search_queries": [
+                        "Compare linear regression and logistic regression."
+                    ]
+                },
+                "MMR Top 3": {
+                    "retrieved_pages": [
+                        2,
+                        1
+                    ],
+                    "relevant_pages": [
+                        1,
+                        2
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 250,
+                    "retrieved_chunks": 2,
+                    "retrieval_time": 0.040991000016219914,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.040991000016219914,
+                    "chunk_ids": [
+                        2,
+                        1
+                    ],
+                    "search_queries": [
+                        "Compare linear regression and logistic regression."
+                    ]
+                },
+                "MMR Top 5": {
+                    "retrieved_pages": [
+                        2,
+                        1
+                    ],
+                    "relevant_pages": [
+                        1,
+                        2
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 250,
+                    "retrieved_chunks": 2,
+                    "retrieval_time": 0.014046199998119846,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.014046199998119846,
+                    "chunk_ids": [
+                        2,
+                        1
+                    ],
+                    "search_queries": [
+                        "Compare linear regression and logistic regression."
+                    ]
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        1,
+                        2
+                    ],
+                    "relevant_pages": [
+                        1,
+                        2
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 250,
+                    "retrieved_chunks": 2,
+                    "retrieval_time": 0.03365339999436401,
+                    "decomposition_time": 1.0540849000099115,
+                    "total_time": 1.0877383000042755,
+                    "chunk_ids": [
+                        1,
+                        2
+                    ],
+                    "search_queries": [
+                        "Linear regression working, applications and limitations",
+                        "Logistic regression working, applications and limitations"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "q05",
+            "question": "Compare KNN, SVM and decision trees.",
+            "type": "multi",
+            "expected_pages": [
+                3,
+                4,
+                5
+            ],
+            "subqueries": [
+                "KNN algorithm working, applications, limitations",
+                "SVM algorithm working, applications, limitations",
+                "Decision tree algorithm working, applications, limitations"
+            ],
+            "strategies": {
+                "Standard Top 3": {
+                    "retrieved_pages": [
+                        5,
+                        3,
+                        4
+                    ],
+                    "relevant_pages": [
+                        3,
+                        4,
+                        5
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 349,
+                    "retrieved_chunks": 3,
+                    "retrieval_time": 0.03974949999246746,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.03974949999246746,
+                    "chunk_ids": [
+                        5,
+                        3,
+                        4
+                    ],
+                    "search_queries": [
+                        "Compare KNN, SVM and decision trees."
+                    ]
+                },
+                "MMR Top 3": {
+                    "retrieved_pages": [
+                        5,
+                        3,
+                        4
+                    ],
+                    "relevant_pages": [
+                        3,
+                        4,
+                        5
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 349,
+                    "retrieved_chunks": 3,
+                    "retrieval_time": 0.032942599995294586,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.032942599995294586,
+                    "chunk_ids": [
+                        5,
+                        3,
+                        4
+                    ],
+                    "search_queries": [
+                        "Compare KNN, SVM and decision trees."
+                    ]
+                },
+                "MMR Top 5": {
+                    "retrieved_pages": [
+                        5,
+                        3,
+                        4,
+                        2,
+                        6
+                    ],
+                    "relevant_pages": [
+                        3,
+                        4,
+                        5
+                    ],
+                    "irrelevant_pages": [
+                        2,
+                        6
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.6,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 588,
+                    "retrieved_chunks": 5,
+                    "retrieval_time": 0.020562199992127717,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.020562199992127717,
+                    "chunk_ids": [
+                        5,
+                        3,
+                        4,
+                        2,
+                        6
+                    ],
+                    "search_queries": [
+                        "Compare KNN, SVM and decision trees."
+                    ]
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        3,
+                        4,
+                        5
+                    ],
+                    "relevant_pages": [
+                        3,
+                        4,
+                        5
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 349,
+                    "retrieved_chunks": 3,
+                    "retrieval_time": 0.048499700002139434,
+                    "decomposition_time": 1.1131839000154287,
+                    "total_time": 1.161683600017568,
+                    "chunk_ids": [
+                        3,
+                        4,
+                        5
+                    ],
+                    "search_queries": [
+                        "KNN algorithm working, applications, limitations",
+                        "SVM algorithm working, applications, limitations",
+                        "Decision tree algorithm working, applications, limitations"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "q06",
+            "question": "Compare K-means and DBSCAN and their limitations.",
+            "type": "multi",
+            "expected_pages": [
+                6,
+                7
+            ],
+            "subqueries": [
+                "K-means clustering algorithm and its limitations",
+                "DBSCAN clustering algorithm and its limitations"
+            ],
+            "strategies": {
+                "Standard Top 3": {
+                    "retrieved_pages": [
+                        7,
+                        6,
+                        3
+                    ],
+                    "relevant_pages": [
+                        6,
+                        7
+                    ],
+                    "irrelevant_pages": [
+                        3
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.6666666666666666,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 349,
+                    "retrieved_chunks": 3,
+                    "retrieval_time": 0.03259509999770671,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.03259509999770671,
+                    "chunk_ids": [
+                        7,
+                        6,
+                        3
+                    ],
+                    "search_queries": [
+                        "Compare K-means and DBSCAN and their limitations."
+                    ]
+                },
+                "MMR Top 3": {
+                    "retrieved_pages": [
+                        7,
+                        6,
+                        3
+                    ],
+                    "relevant_pages": [
+                        6,
+                        7
+                    ],
+                    "irrelevant_pages": [
+                        3
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.6666666666666666,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 349,
+                    "retrieved_chunks": 3,
+                    "retrieval_time": 0.02883029999793507,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.02883029999793507,
+                    "chunk_ids": [
+                        7,
+                        6,
+                        3
+                    ],
+                    "search_queries": [
+                        "Compare K-means and DBSCAN and their limitations."
+                    ]
+                },
+                "MMR Top 5": {
+                    "retrieved_pages": [
+                        7,
+                        6,
+                        3
+                    ],
+                    "relevant_pages": [
+                        6,
+                        7
+                    ],
+                    "irrelevant_pages": [
+                        3
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.6666666666666666,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 349,
+                    "retrieved_chunks": 3,
+                    "retrieval_time": 0.015929200017126277,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.015929200017126277,
+                    "chunk_ids": [
+                        7,
+                        6,
+                        3
+                    ],
+                    "search_queries": [
+                        "Compare K-means and DBSCAN and their limitations."
+                    ]
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        6,
+                        7,
+                        3
+                    ],
+                    "relevant_pages": [
+                        6,
+                        7
+                    ],
+                    "irrelevant_pages": [
+                        3
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.6666666666666666,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 349,
+                    "retrieved_chunks": 3,
+                    "retrieval_time": 0.03243329998804256,
+                    "decomposition_time": 1.2292653000040445,
+                    "total_time": 1.261698599992087,
+                    "chunk_ids": [
+                        6,
+                        7,
+                        3
+                    ],
+                    "search_queries": [
+                        "K-means clustering algorithm and its limitations",
+                        "DBSCAN clustering algorithm and its limitations"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "q07",
+            "question": "Explain overfitting and how L2 regularization helps.",
+            "type": "simple",
+            "expected_pages": [
+                8
+            ],
+            "subqueries": [
+                "What is overfitting in machine learning?",
+                "How does L2 regularization help prevent overfitting?"
+            ],
+            "strategies": {
+                "Standard Top 3": {
+                    "retrieved_pages": [
+                        8
+                    ],
+                    "relevant_pages": [
+                        8
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 132,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.02363169999443926,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.02363169999443926,
+                    "chunk_ids": [
+                        8
+                    ],
+                    "search_queries": [
+                        "Explain overfitting and how L2 regularization helps."
+                    ]
+                },
+                "MMR Top 3": {
+                    "retrieved_pages": [
+                        8
+                    ],
+                    "relevant_pages": [
+                        8
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 132,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.014489299996057525,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.014489299996057525,
+                    "chunk_ids": [
+                        8
+                    ],
+                    "search_queries": [
+                        "Explain overfitting and how L2 regularization helps."
+                    ]
+                },
+                "MMR Top 5": {
+                    "retrieved_pages": [
+                        8
+                    ],
+                    "relevant_pages": [
+                        8
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 132,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.017347300017718226,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.017347300017718226,
+                    "chunk_ids": [
+                        8
+                    ],
+                    "search_queries": [
+                        "Explain overfitting and how L2 regularization helps."
+                    ]
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        8
+                    ],
+                    "relevant_pages": [
+                        8
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 132,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.02966050000395626,
+                    "decomposition_time": 1.0047922999947332,
+                    "total_time": 1.0344527999986894,
+                    "chunk_ids": [
+                        8
+                    ],
+                    "search_queries": [
+                        "What is overfitting in machine learning?",
+                        "How does L2 regularization help prevent overfitting?"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "q08",
+            "question": "Compare precision, recall and F1-score.",
+            "type": "multi",
+            "expected_pages": [
+                9
+            ],
+            "subqueries": [
+                "Comparison of precision and recall",
+                "Comparison of precision and F1-score",
+                "Comparison of recall and F1-score"
+            ],
+            "strategies": {
+                "Standard Top 3": {
+                    "retrieved_pages": [
+                        9,
+                        2,
+                        8
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [
+                        2,
+                        8
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.3333333333333333,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 377,
+                    "retrieved_chunks": 3,
+                    "retrieval_time": 0.01858679999713786,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.01858679999713786,
+                    "chunk_ids": [
+                        9,
+                        2,
+                        8
+                    ],
+                    "search_queries": [
+                        "Compare precision, recall and F1-score."
+                    ]
+                },
+                "MMR Top 3": {
+                    "retrieved_pages": [
+                        9,
+                        8,
+                        2
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [
+                        2,
+                        8
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.3333333333333333,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 377,
+                    "retrieved_chunks": 3,
+                    "retrieval_time": 0.017784900002880022,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.017784900002880022,
+                    "chunk_ids": [
+                        9,
+                        8,
+                        2
+                    ],
+                    "search_queries": [
+                        "Compare precision, recall and F1-score."
+                    ]
+                },
+                "MMR Top 5": {
+                    "retrieved_pages": [
+                        9,
+                        8,
+                        2,
+                        5,
+                        10
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [
+                        2,
+                        5,
+                        8,
+                        10
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.2,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 619,
+                    "retrieved_chunks": 5,
+                    "retrieval_time": 0.01653490000171587,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.01653490000171587,
+                    "chunk_ids": [
+                        9,
+                        8,
+                        2,
+                        5,
+                        10
+                    ],
+                    "search_queries": [
+                        "Compare precision, recall and F1-score."
+                    ]
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        9,
+                        5,
+                        2,
+                        8
+                    ],
+                    "relevant_pages": [
+                        9
+                    ],
+                    "irrelevant_pages": [
+                        2,
+                        5,
+                        8
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.25,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 489,
+                    "retrieved_chunks": 4,
+                    "retrieval_time": 0.0455221000011079,
+                    "decomposition_time": 1.10922670000582,
+                    "total_time": 1.154748800006928,
+                    "chunk_ids": [
+                        9,
+                        5,
+                        2,
+                        8
+                    ],
+                    "search_queries": [
+                        "Comparison of precision and recall",
+                        "Comparison of precision and F1-score",
+                        "Comparison of recall and F1-score"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "q09",
+            "question": "Explain neural networks and backpropagation.",
+            "type": "partial",
+            "expected_pages": [
+                10
+            ],
+            "subqueries": [
+                "Explain neural networks",
+                "Explain backpropagation"
+            ],
+            "strategies": {
+                "Standard Top 3": {
+                    "retrieved_pages": [
+                        10
+                    ],
+                    "relevant_pages": [
+                        10
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 129,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.02423599999747239,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.02423599999747239,
+                    "chunk_ids": [
+                        10
+                    ],
+                    "search_queries": [
+                        "Explain neural networks and backpropagation."
+                    ]
+                },
+                "MMR Top 3": {
+                    "retrieved_pages": [
+                        10
+                    ],
+                    "relevant_pages": [
+                        10
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 129,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.032793299993500113,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.032793299993500113,
+                    "chunk_ids": [
+                        10
+                    ],
+                    "search_queries": [
+                        "Explain neural networks and backpropagation."
+                    ]
+                },
+                "MMR Top 5": {
+                    "retrieved_pages": [
+                        10
+                    ],
+                    "relevant_pages": [
+                        10
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 129,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.014403400011360645,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.014403400011360645,
+                    "chunk_ids": [
+                        10
+                    ],
+                    "search_queries": [
+                        "Explain neural networks and backpropagation."
+                    ]
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        10
+                    ],
+                    "relevant_pages": [
+                        10
+                    ],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 129,
+                    "retrieved_chunks": 1,
+                    "retrieval_time": 0.029258099995786324,
+                    "decomposition_time": 0.7945101000077557,
+                    "total_time": 0.823768200003542,
+                    "chunk_ids": [
+                        10
+                    ],
+                    "search_queries": [
+                        "Explain neural networks",
+                        "Explain backpropagation"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "q10",
+            "question": "Explain logistic regression and random forests.",
+            "type": "partial",
+            "expected_pages": [
+                2
+            ],
+            "subqueries": [
+                "Explain logistic regression",
+                "Explain random forests"
+            ],
+            "strategies": {
+                "Standard Top 3": {
+                    "retrieved_pages": [
+                        2,
+                        5
+                    ],
+                    "relevant_pages": [
+                        2
+                    ],
+                    "irrelevant_pages": [
+                        5
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 235,
+                    "retrieved_chunks": 2,
+                    "retrieval_time": 0.020965200004866347,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.020965200004866347,
+                    "chunk_ids": [
+                        2,
+                        5
+                    ],
+                    "search_queries": [
+                        "Explain logistic regression and random forests."
+                    ]
+                },
+                "MMR Top 3": {
+                    "retrieved_pages": [
+                        2,
+                        5
+                    ],
+                    "relevant_pages": [
+                        2
+                    ],
+                    "irrelevant_pages": [
+                        5
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 235,
+                    "retrieved_chunks": 2,
+                    "retrieval_time": 0.02926890001981519,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.02926890001981519,
+                    "chunk_ids": [
+                        2,
+                        5
+                    ],
+                    "search_queries": [
+                        "Explain logistic regression and random forests."
+                    ]
+                },
+                "MMR Top 5": {
+                    "retrieved_pages": [
+                        2,
+                        5
+                    ],
+                    "relevant_pages": [
+                        2
+                    ],
+                    "irrelevant_pages": [
+                        5
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 235,
+                    "retrieved_chunks": 2,
+                    "retrieval_time": 0.01918219999060966,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.01918219999060966,
+                    "chunk_ids": [
+                        2,
+                        5
+                    ],
+                    "search_queries": [
+                        "Explain logistic regression and random forests."
+                    ]
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [
+                        2,
+                        5
+                    ],
+                    "relevant_pages": [
+                        2
+                    ],
+                    "irrelevant_pages": [
+                        5
+                    ],
+                    "missing_pages": [],
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "complete_coverage": true,
+                    "false_positive": null,
+                    "correct_rejection": null,
+                    "context_tokens": 235,
+                    "retrieved_chunks": 2,
+                    "retrieval_time": 0.02875029999995604,
+                    "decomposition_time": 0.9924758000124712,
+                    "total_time": 1.0212261000124272,
+                    "chunk_ids": [
+                        2,
+                        5
+                    ],
+                    "search_queries": [
+                        "Explain logistic regression",
+                        "Explain random forests"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "q11",
+            "question": "What is the capital of France?",
+            "type": "unanswerable",
+            "expected_pages": [],
+            "subqueries": [
+                "What is the capital of France?"
+            ],
+            "strategies": {
+                "Standard Top 3": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "retrieval_time": 0.014279099996201694,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.014279099996201694,
+                    "chunk_ids": [],
+                    "search_queries": [
+                        "What is the capital of France?"
+                    ]
+                },
+                "MMR Top 3": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "retrieval_time": 0.01308860001154244,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.01308860001154244,
+                    "chunk_ids": [],
+                    "search_queries": [
+                        "What is the capital of France?"
+                    ]
+                },
+                "MMR Top 5": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "retrieval_time": 0.014637299987953156,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.014637299987953156,
+                    "chunk_ids": [],
+                    "search_queries": [
+                        "What is the capital of France?"
+                    ]
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "retrieval_time": 0.014860999974189326,
+                    "decomposition_time": 0.00021559998276643455,
+                    "total_time": 0.01507659995695576,
+                    "chunk_ids": [],
+                    "search_queries": [
+                        "What is the capital of France?"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "q12",
+            "question": "Explain the architecture of a transformer.",
+            "type": "unanswerable",
+            "expected_pages": [],
+            "subqueries": [
+                "Explain the architecture of a transformer."
+            ],
+            "strategies": {
+                "Standard Top 3": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "retrieval_time": 0.014766700012842193,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.014766700012842193,
+                    "chunk_ids": [],
+                    "search_queries": [
+                        "Explain the architecture of a transformer."
+                    ]
+                },
+                "MMR Top 3": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "retrieval_time": 0.014191499998560175,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.014191499998560175,
+                    "chunk_ids": [],
+                    "search_queries": [
+                        "Explain the architecture of a transformer."
+                    ]
+                },
+                "MMR Top 5": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "retrieval_time": 0.018071800004690886,
+                    "decomposition_time": 0.0,
+                    "total_time": 0.018071800004690886,
+                    "chunk_ids": [],
+                    "search_queries": [
+                        "Explain the architecture of a transformer."
+                    ]
+                },
+                "Multi-Query MMR": {
+                    "retrieved_pages": [],
+                    "relevant_pages": [],
+                    "irrelevant_pages": [],
+                    "missing_pages": [],
+                    "precision": null,
+                    "recall": null,
+                    "reciprocal_rank": null,
+                    "complete_coverage": null,
+                    "false_positive": false,
+                    "correct_rejection": true,
+                    "context_tokens": 0,
+                    "retrieved_chunks": 0,
+                    "retrieval_time": 0.016904299991438165,
+                    "decomposition_time": 0.00024250001297332346,
+                    "total_time": 0.01714680000441149,
+                    "chunk_ids": [],
+                    "search_queries": [
+                        "Explain the architecture of a transformer."
+                    ]
+                }
+            }
+        }
+    ]
+}

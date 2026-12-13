@@ -2,6 +2,7 @@
 import numpy as np
 
 from .embeddings import generate_embeddings
+from .token_utils import estimate_tokens
 
 
 # -----------------------------------
@@ -174,8 +175,6 @@ def select_mmr_indices(
     lambda_mult=0.7
 ):
 
-    # Validate configuration
-
     if top_k <= 0:
 
         raise ValueError(
@@ -212,15 +211,7 @@ def select_mmr_indices(
             "the same number of entries."
         )
 
-    # -----------------------------------
-    # RANK CHUNKS BY QUERY RELEVANCE
-    # -----------------------------------
-
     ranked_indices = np.argsort(scores)[::-1]
-
-    # -----------------------------------
-    # FILTER LOW-RELEVANCE CANDIDATES
-    # -----------------------------------
 
     candidate_indices = [
         int(index)
@@ -241,10 +232,6 @@ def select_mmr_indices(
 
         return []
 
-    # -----------------------------------
-    # SELECT MOST RELEVANT CHUNK FIRST
-    # -----------------------------------
-
     selected_indices = [
         candidate_indices.pop(0)
     ]
@@ -259,10 +246,6 @@ def select_mmr_indices(
         float(scores[selected_indices[0]])
     )
 
-    # -----------------------------------
-    # ITERATIVE MMR SELECTION
-    # -----------------------------------
-
     while (
         candidate_indices
         and len(selected_indices) < top_k
@@ -276,24 +259,16 @@ def select_mmr_indices(
 
         for index in candidate_indices:
 
-            # Similarity to the user question
-
             relevance = float(scores[index])
-
-            # Similarity to already selected chunks
 
             similarities = (
                 embeddings[selected_indices]
                 @ embeddings[index]
             )
 
-            # Maximum redundancy
-
             redundancy = float(
                 np.max(similarities)
             )
-
-            # MMR formula
 
             mmr_score = (
                 lambda_mult * relevance
@@ -307,8 +282,6 @@ def select_mmr_indices(
                 best_index = index
 
                 best_redundancy = redundancy
-
-        # Add best remaining candidate
 
         selected_indices.append(best_index)
 
@@ -365,17 +338,11 @@ def retrieve_chunks_mmr(
             "Chunks and embeddings must match."
         )
 
-    # Generate question embedding
-
     question_embedding = (
         generate_embeddings([question])[0]
     )
 
-    # Calculate relevance scores
-
     scores = embeddings @ question_embedding
-
-    # Select relevant and diverse chunks
 
     selected_indices = select_mmr_indices(
         scores=scores,
@@ -413,8 +380,6 @@ def retrieve_page_chunks(
     lambda_mult=0.7
 ):
 
-    # Choose retrieval strategy
-
     if use_mmr:
 
         results = retrieve_chunks_mmr(
@@ -437,8 +402,6 @@ def retrieve_page_chunks(
             min_score
         )
 
-    # Preserve source metadata
-
     formatted_results = []
 
     for result in results:
@@ -453,3 +416,335 @@ def retrieve_page_chunks(
         })
 
     return formatted_results
+
+
+# ===================================
+# NEW: FORMAT RETRIEVED CONTEXT
+# ===================================
+
+def format_context(results):
+
+    return "\n\n".join(
+        f"[Page {result['page']} | "
+        f"Chunk {result['chunk_id']}]\n"
+        f"{result['chunk']}"
+        for result in results
+    )
+
+
+# ===================================
+# NEW: MERGE AND DEDUPLICATE RESULTS
+# ===================================
+
+def merge_query_results(
+    query_results,
+    max_chunks=5,
+    context_token_budget=1800
+):
+
+    if max_chunks <= 0:
+
+        raise ValueError(
+            "max_chunks must be positive."
+        )
+
+    if context_token_budget <= 0:
+
+        raise ValueError(
+            "context_token_budget must be positive."
+        )
+
+    merged_results = []
+
+    seen_chunk_ids = set()
+
+    # Collect all unique candidates and
+    # preserve which queries retrieved them.
+
+    candidates = {}
+
+    total_candidates = 0
+
+    for group in query_results:
+
+        query = group["query"]
+
+        for result in group["results"]:
+
+            total_candidates += 1
+
+            chunk_id = result["chunk_id"]
+
+            if chunk_id not in candidates:
+
+                candidates[chunk_id] = {
+                    **result,
+                    "matched_queries": [query]
+                }
+
+            else:
+
+                candidate = candidates[chunk_id]
+
+                candidate["score"] = max(
+                    candidate["score"],
+                    result["score"]
+                )
+
+                if query not in candidate["matched_queries"]:
+
+                    candidate["matched_queries"].append(
+                        query
+                    )
+
+    print("\n--- MULTI-QUERY MERGING DEBUG ---")
+
+    print("Total candidates:", total_candidates)
+
+    print("Unique candidates:", len(candidates))
+
+    print(
+        "Duplicate candidates:",
+        total_candidates - len(candidates)
+    )
+
+    # Determine the number of retrieval rounds.
+
+    max_rank = max(
+        (
+            len(group["results"])
+            for group in query_results
+        ),
+        default=0
+    )
+
+    # Select chunks in round-robin order.
+
+    for rank in range(max_rank):
+
+        for group in query_results:
+
+            results = group["results"]
+
+            if rank >= len(results):
+
+                continue
+
+            result = results[rank]
+
+            chunk_id = result["chunk_id"]
+
+            if chunk_id in seen_chunk_ids:
+
+                continue
+
+            candidate = candidates[chunk_id]
+
+            # Estimate the complete proposed context,
+            # including source labels and separators.
+
+            proposed_results = (
+                merged_results + [candidate]
+            )
+
+            proposed_context = format_context(
+                proposed_results
+            )
+
+            proposed_tokens = estimate_tokens(
+                proposed_context
+            )
+
+            # Skip candidates that exceed the budget.
+
+            if proposed_tokens > context_token_budget:
+
+                print(
+                    f"Skipping chunk {chunk_id}: "
+                    "context budget exceeded."
+                )
+
+                continue
+
+            merged_results.append(candidate)
+
+            seen_chunk_ids.add(chunk_id)
+
+            print(
+                f"Selected chunk {chunk_id} "
+                f"from rank {rank + 1}"
+            )
+
+            print(
+                "Estimated context tokens:",
+                proposed_tokens
+            )
+
+            if len(merged_results) >= max_chunks:
+
+                break
+
+        if len(merged_results) >= max_chunks:
+
+            break
+
+    final_context = format_context(
+        merged_results
+    )
+
+    print("\n--- FINAL MERGED RESULTS ---")
+
+    print(
+        "Selected chunks:",
+        len(merged_results)
+    )
+
+    print(
+        "Selected chunk IDs:",
+        [
+            result["chunk_id"]
+            for result in merged_results
+        ]
+    )
+
+    print(
+        "Final context tokens:",
+        estimate_tokens(final_context)
+    )
+
+    print(
+        "Context token budget:",
+        context_token_budget
+    )
+
+    return merged_results
+
+
+# ===================================
+# NEW: MULTI-QUERY RETRIEVAL
+# ===================================
+
+def retrieve_multi_query(
+    queries,
+    chunks,
+    embeddings,
+    top_k=3,
+    min_score=0.3,
+    use_mmr=True,
+    fetch_k=10,
+    lambda_mult=0.8,
+    max_chunks=5,
+    context_token_budget=1800
+):
+
+    if not isinstance(queries, list):
+
+        raise ValueError(
+            "Queries must be a list."
+        )
+
+    if not queries:
+
+        raise ValueError(
+            "At least one query is required."
+        )
+
+    if len(chunks) != len(embeddings):
+
+        raise ValueError(
+            "Chunks and embeddings must match."
+        )
+
+    clean_queries = []
+
+    seen_queries = set()
+
+    for query in queries:
+
+        if not isinstance(query, str):
+
+            raise ValueError(
+                "Each query must be a string."
+            )
+
+        query = " ".join(query.split())
+
+        if not query:
+
+            continue
+
+        normalized_query = query.casefold()
+
+        if normalized_query in seen_queries:
+
+            continue
+
+        seen_queries.add(normalized_query)
+
+        clean_queries.append(query)
+
+    if not clean_queries:
+
+        raise ValueError(
+            "No valid search queries provided."
+        )
+
+    print("\n--- MULTI-QUERY RETRIEVAL DEBUG ---")
+
+    print("Total search queries:", len(clean_queries))
+
+    query_results = []
+
+    # Retrieve relevant chunks independently
+    # for each search query.
+
+    for index, query in enumerate(
+        clean_queries,
+        start=1
+    ):
+
+        print(
+            f"\n--- SEARCH QUERY "
+            f"{index}/{len(clean_queries)} ---"
+        )
+
+        print("Query:", query)
+
+        results = retrieve_page_chunks(
+            question=query,
+            chunks=chunks,
+            embeddings=embeddings,
+            top_k=top_k,
+            min_score=min_score,
+            use_mmr=use_mmr,
+            fetch_k=fetch_k,
+            lambda_mult=lambda_mult
+        )
+
+        print(
+            "Retrieved chunks:",
+            len(results)
+        )
+
+        print(
+            "Retrieved chunk IDs:",
+            [
+                result["chunk_id"]
+                for result in results
+            ]
+        )
+
+        query_results.append({
+            "query": query,
+            "results": results
+        })
+
+    # Merge all retrieval results.
+
+    merged_results = merge_query_results(
+        query_results=query_results,
+        max_chunks=max_chunks,
+        context_token_budget=context_token_budget
+    )
+
+    return merged_results

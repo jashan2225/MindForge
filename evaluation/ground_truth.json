@@ -1,0 +1,98 @@
+[
+    {
+        "id": "q01",
+        "question": "What is linear regression?",
+        "expected_pages": [
+            1
+        ],
+        "type": "simple"
+    },
+    {
+        "id": "q02",
+        "question": "How does DBSCAN identify noise?",
+        "expected_pages": [
+            7
+        ],
+        "type": "simple"
+    },
+    {
+        "id": "q03",
+        "question": "What is the formula for F1-score?",
+        "expected_pages": [
+            9
+        ],
+        "type": "simple"
+    },
+    {
+        "id": "q04",
+        "question": "Compare linear regression and logistic regression.",
+        "expected_pages": [
+            1,
+            2
+        ],
+        "type": "multi"
+    },
+    {
+        "id": "q05",
+        "question": "Compare KNN, SVM and decision trees.",
+        "expected_pages": [
+            3,
+            4,
+            5
+        ],
+        "type": "multi"
+    },
+    {
+        "id": "q06",
+        "question": "Compare K-means and DBSCAN and their limitations.",
+        "expected_pages": [
+            6,
+            7
+        ],
+        "type": "multi"
+    },
+    {
+        "id": "q07",
+        "question": "Explain overfitting and how L2 regularization helps.",
+        "expected_pages": [
+            8
+        ],
+        "type": "simple"
+    },
+    {
+        "id": "q08",
+        "question": "Compare precision, recall and F1-score.",
+        "expected_pages": [
+            9
+        ],
+        "type": "multi"
+    },
+    {
+        "id": "q09",
+        "question": "Explain neural networks and backpropagation.",
+        "expected_pages": [
+            10
+        ],
+        "type": "partial"
+    },
+    {
+        "id": "q10",
+        "question": "Explain logistic regression and random forests.",
+        "expected_pages": [
+            2
+        ],
+        "type": "partial"
+    },
+    {
+        "id": "q11",
+        "question": "What is the capital of France?",
+        "expected_pages": [],
+        "type": "unanswerable"
+    },
+    {
+        "id": "q12",
+        "question": "Explain the architecture of a transformer.",
+        "expected_pages": [],
+        "type": "unanswerable"
+    }
+]

@@ -5,11 +5,10 @@ from app.citations import generate_validated_answer
 
 from app.ai import (
     generate_notes_with_retry,
-    chat_with_pdf,
-    rewrite_query
+    chat_with_pdf
 )
 
-from app.query_decomposition import decompose_query
+from app.query_processor import process_query
 
 from app.retrieval import (
     build_page_index,
@@ -780,7 +779,7 @@ if st.session_state.extracted_text.strip():
         with st.chat_message("assistant"):
 
             with st.spinner(
-                "Searching your document..."
+                "Processing your question..."
             ):
 
                 try:
@@ -790,17 +789,33 @@ if st.session_state.extracted_text.strip():
                     ]
 
                     # ===================================
-                    # QUERY REWRITING
+                    # UNIFIED QUERY PROCESSING
                     # ===================================
 
-                    search_query = rewrite_query(
-                        question,
-                        st.session_state.chat_history,
-                        api_key
+                    query_result = process_query(
+                        question=question,
+                        chat_history=(
+                            st.session_state.chat_history
+                        ),
+                        api_key=api_key,
+                        max_subqueries=MAX_SUBQUERIES,
+                        allow_decomposition=use_multi_query
                     )
 
+                    query_status = query_result[
+                        "status"
+                    ]
+
+                    search_query = query_result[
+                        "rewritten_query"
+                    ]
+
+                    search_queries = query_result[
+                        "search_queries"
+                    ]
+
                     print(
-                        "\n--- QUERY REWRITING DEBUG ---"
+                        "\n--- QUERY PROCESSING RESULT ---"
                     )
 
                     print(
@@ -809,30 +824,23 @@ if st.session_state.extracted_text.strip():
                     )
 
                     print(
-                        "Rewritten query:",
-                        search_query
+                        "Processing status:",
+                        query_status
                     )
 
-                    # ===================================
-                    # QUERY DECOMPOSITION
-                    # ===================================
-
-                    if use_multi_query:
-
-                        search_queries = decompose_query(
-                            question=search_query,
-                            api_key=api_key,
-                            max_subqueries=MAX_SUBQUERIES
-                        )
-
-                    else:
-
-                        search_queries = [
-                            search_query
-                        ]
+                    print(
+                        "Requires history:",
+                        query_result["requires_history"]
+                    )
 
                     print(
-                        "\n--- SEARCH QUERIES DEBUG ---"
+                        "Requires decomposition:",
+                        query_result["requires_decomposition"]
+                    )
+
+                    print(
+                        "Rewritten query:",
+                        search_query
                     )
 
                     print(
@@ -840,278 +848,312 @@ if st.session_state.extracted_text.strip():
                         len(search_queries)
                     )
 
-                    for index, query in enumerate(
-                        search_queries,
-                        start=1
-                    ):
-
-                        print(
-                            f"Query {index}:",
-                            query
-                        )
-
                     # ===================================
-                    # RETRIEVAL CONFIGURATION
+                    # HANDLE CLARIFICATION
                     # ===================================
 
-                    max_final_chunks = (
-                        MAX_CHUNKS
-                        if use_multi_query
-                        else TOP_K
-                    )
+                    if query_status == "needs_clarification":
 
-                    print(
-                        "\n--- RETRIEVAL STRATEGY DEBUG ---"
-                    )
-
-                    print(
-                        "Strategy:",
-                        retrieval_strategy
-                    )
-
-                    print(
-                        "Multi-query enabled:",
-                        use_multi_query
-                    )
-
-                    print(
-                        "MMR enabled:",
-                        use_mmr
-                    )
-
-                    print(
-                        "Cross-encoder enabled:",
-                        use_reranker
-                    )
-
-                    print(
-                        "Top K per query:",
-                        TOP_K
-                    )
-
-                    print(
-                        "Minimum relevance:",
-                        min_score
-                    )
-
-                    print(
-                        "Maximum final chunks:",
-                        max_final_chunks
-                    )
-
-                    print(
-                        "Context token budget:",
-                        CONTEXT_TOKEN_BUDGET
-                    )
-
-                    if use_mmr:
+                        answer = query_result[
+                            "clarification_message"
+                        ]
 
                         print(
-                            "Fetch K:",
-                            FETCH_K
+                            "\n--- CLARIFICATION REQUIRED ---"
                         )
 
                         print(
-                            "Lambda:",
-                            lambda_mult
-                        )
-
-                    if use_reranker:
-
-                        print(
-                            "Cross-encoder candidate pool:",
-                            FETCH_K
+                            "Clarification message:",
+                            answer
                         )
 
                         print(
-                            "Reranking threshold:",
-                            rerank_threshold
-                        )
-
-                    # ===================================
-                    # UNIFIED RETRIEVAL PIPELINE
-                    # ===================================
-
-                    results = retrieve_multi_query(
-                        queries=search_queries,
-                        chunks=(
-                            st.session_state.document_chunks
-                        ),
-                        embeddings=(
-                            st.session_state.document_embeddings
-                        ),
-                        top_k=TOP_K,
-                        min_score=min_score,
-                        use_mmr=use_mmr,
-                        fetch_k=FETCH_K,
-                        lambda_mult=lambda_mult,
-                        max_chunks=max_final_chunks,
-                        context_token_budget=(
-                            CONTEXT_TOKEN_BUDGET
-                        ),
-                        use_reranker=use_reranker,
-                        rerank_threshold=rerank_threshold
-                    )
-
-                    # ===================================
-                    # HANDLE EMPTY RETRIEVAL
-                    # ===================================
-
-                    if not results:
-
-                        answer = (
-                            "I couldn't find sufficiently "
-                            "relevant information in your PDF."
-                        )
-
-                        print(
-                            "\n--- RETRIEVAL REJECTED ---"
-                        )
-
-                        print(
-                            "No sufficiently relevant "
-                            "chunks were retrieved."
+                            "Skipping document retrieval "
+                            "and answer generation."
                         )
 
                     else:
 
                         # ===================================
-                        # BUILD CONTEXT WITH METADATA
+                        # SEARCH QUERIES DEBUG
                         # ===================================
 
-                        context = format_context(
-                            results
-                        )
-
-                        context_tokens = estimate_tokens(
-                            context
-                        )
-
                         print(
-                            "\n--- FINAL CONTEXT DEBUG ---"
+                            "\n--- SEARCH QUERIES DEBUG ---"
                         )
 
-                        print(
-                            "Retrieved chunks:",
-                            len(results)
-                        )
-
-                        print(
-                            "Context words:",
-                            len(context.split())
-                        )
-
-                        print(
-                            "Estimated context tokens:",
-                            context_tokens
-                        )
-
-                        print(
-                            "Retrieved pages:",
-                            sorted({
-                                result["page"]
-                                for result in results
-                            })
-                        )
-
-                        for result in results:
-
-                            print(
-                                "\nChunk ID:",
-                                result["chunk_id"]
-                            )
-
-                            print(
-                                "Page:",
-                                result["page"]
-                            )
-
-                            print(
-                                "Similarity score:",
-                                result["score"]
-                            )
-
-                            # Cross-encoder metadata
-
-                            if "rerank_score" in result:
-
-                                print(
-                                    "Rerank score:",
-                                    result["rerank_score"]
-                                )
-
-                            if "rerank_scores" in result:
-
-                                print(
-                                    "Per-query rerank scores:",
-                                    result["rerank_scores"]
-                                )
-
-                            print(
-                                "Matched queries:",
-                                result.get(
-                                    "matched_queries",
-                                    []
-                                )
-                            )
-
-                            print("Chunk content:")
-
-                            print(
-                                result["chunk"]
-                            )
-
-                        # ===================================
-                        # ANSWER GENERATION
-                        # ===================================
-
-                        def generate_answer(
-                            correction_instruction
+                        for index, query in enumerate(
+                            search_queries,
+                            start=1
                         ):
 
-                            return chat_with_pdf(
-                                question=question,
-                                pdf_text=context,
-                                api_key=api_key,
-                                chat_history=(
-                                    st.session_state.chat_history
-                                ),
-                                correction_instruction=(
-                                    correction_instruction
+                            print(
+                                f"Query {index}:",
+                                query
+                            )
+
+                        # ===================================
+                        # RETRIEVAL CONFIGURATION
+                        # ===================================
+
+                        max_final_chunks = (
+                            MAX_CHUNKS
+                            if use_multi_query
+                            else TOP_K
+                        )
+
+                        print(
+                            "\n--- RETRIEVAL STRATEGY DEBUG ---"
+                        )
+
+                        print(
+                            "Strategy:",
+                            retrieval_strategy
+                        )
+
+                        print(
+                            "Multi-query enabled:",
+                            use_multi_query
+                        )
+
+                        print(
+                            "MMR enabled:",
+                            use_mmr
+                        )
+
+                        print(
+                            "Cross-encoder enabled:",
+                            use_reranker
+                        )
+
+                        print(
+                            "Top K per query:",
+                            TOP_K
+                        )
+
+                        print(
+                            "Minimum relevance:",
+                            min_score
+                        )
+
+                        print(
+                            "Maximum final chunks:",
+                            max_final_chunks
+                        )
+
+                        print(
+                            "Context token budget:",
+                            CONTEXT_TOKEN_BUDGET
+                        )
+
+                        if use_mmr:
+
+                            print(
+                                "Fetch K:",
+                                FETCH_K
+                            )
+
+                            print(
+                                "Lambda:",
+                                lambda_mult
+                            )
+
+                        if use_reranker:
+
+                            print(
+                                "Cross-encoder candidate pool:",
+                                FETCH_K
+                            )
+
+                            print(
+                                "Reranking threshold:",
+                                rerank_threshold
+                            )
+
+                        # ===================================
+                        # UNIFIED RETRIEVAL PIPELINE
+                        # ===================================
+
+                        results = retrieve_multi_query(
+                            queries=search_queries,
+                            chunks=(
+                                st.session_state.document_chunks
+                            ),
+                            embeddings=(
+                                st.session_state.document_embeddings
+                            ),
+                            top_k=TOP_K,
+                            min_score=min_score,
+                            use_mmr=use_mmr,
+                            fetch_k=FETCH_K,
+                            lambda_mult=lambda_mult,
+                            max_chunks=max_final_chunks,
+                            context_token_budget=(
+                                CONTEXT_TOKEN_BUDGET
+                            ),
+                            use_reranker=use_reranker,
+                            rerank_threshold=rerank_threshold
+                        )
+
+                        # ===================================
+                        # HANDLE EMPTY RETRIEVAL
+                        # ===================================
+
+                        if not results:
+
+                            answer = (
+                                "I couldn't find sufficiently "
+                                "relevant information in your PDF."
+                            )
+
+                            print(
+                                "\n--- RETRIEVAL REJECTED ---"
+                            )
+
+                            print(
+                                "No sufficiently relevant "
+                                "chunks were retrieved."
+                            )
+
+                        else:
+
+                            # ===================================
+                            # BUILD CONTEXT WITH METADATA
+                            # ===================================
+
+                            context = format_context(
+                                results
+                            )
+
+                            context_tokens = estimate_tokens(
+                                context
+                            )
+
+                            print(
+                                "\n--- FINAL CONTEXT DEBUG ---"
+                            )
+
+                            print(
+                                "Retrieved chunks:",
+                                len(results)
+                            )
+
+                            print(
+                                "Context words:",
+                                len(context.split())
+                            )
+
+                            print(
+                                "Estimated context tokens:",
+                                context_tokens
+                            )
+
+                            print(
+                                "Retrieved pages:",
+                                sorted({
+                                    result["page"]
+                                    for result in results
+                                })
+                            )
+
+                            for result in results:
+
+                                print(
+                                    "\nChunk ID:",
+                                    result["chunk_id"]
+                                )
+
+                                print(
+                                    "Page:",
+                                    result["page"]
+                                )
+
+                                print(
+                                    "Similarity score:",
+                                    result["score"]
+                                )
+
+                                # Cross-encoder metadata
+
+                                if "rerank_score" in result:
+
+                                    print(
+                                        "Rerank score:",
+                                        result["rerank_score"]
+                                    )
+
+                                if "rerank_scores" in result:
+
+                                    print(
+                                        "Per-query rerank scores:",
+                                        result["rerank_scores"]
+                                    )
+
+                                print(
+                                    "Matched queries:",
+                                    result.get(
+                                        "matched_queries",
+                                        []
+                                    )
+                                )
+
+                                print("Chunk content:")
+
+                                print(
+                                    result["chunk"]
+                                )
+
+                            # ===================================
+                            # ANSWER GENERATION
+                            # ===================================
+
+                            def generate_answer(
+                                correction_instruction
+                            ):
+
+                                return chat_with_pdf(
+                                    question=question,
+                                    pdf_text=context,
+                                    api_key=api_key,
+                                    chat_history=(
+                                        st.session_state.chat_history
+                                    ),
+                                    correction_instruction=(
+                                        correction_instruction
+                                    )
+                                )
+
+                            # ===================================
+                            # CITATION VALIDATION AND CORRECTION
+                            # ===================================
+
+                            generation_result = (
+                                generate_validated_answer(
+                                    generate_answer=(
+                                        generate_answer
+                                    ),
+                                    retrieved_chunks=results,
+                                    max_retries=1
                                 )
                             )
 
-                        # ===================================
-                        # CITATION VALIDATION AND CORRECTION
-                        # ===================================
+                            answer = generation_result[
+                                "answer"
+                            ]
 
-                        generation_result = (
-                            generate_validated_answer(
-                                generate_answer=(
-                                    generate_answer
-                                ),
-                                retrieved_chunks=results,
-                                max_retries=1
+                            print(
+                                "\n--- GENERATION RESULT ---"
                             )
-                        )
 
-                        answer = generation_result[
-                            "answer"
-                        ]
+                            print(
+                                "Status:",
+                                generation_result["status"]
+                            )
 
-                        print(
-                            "\n--- GENERATION RESULT ---"
-                        )
-
-                        print(
-                            "Status:",
-                            generation_result["status"]
-                        )
-
-                        print(
-                            "Attempts:",
-                            generation_result["attempts"]
-                        )
+                            print(
+                                "Attempts:",
+                                generation_result["attempts"]
+                            )
 
                     # ===================================
                     # DISPLAY ANSWER

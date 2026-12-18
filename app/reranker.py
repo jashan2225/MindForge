@@ -1,6 +1,6 @@
-from functools import lru_cache
+import math
 
-import numpy as np
+from functools import lru_cache
 from sentence_transformers import CrossEncoder
 
 
@@ -9,90 +9,74 @@ MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L6-v2"
 
 @lru_cache(maxsize=1)
 def load_reranker():
-    print("\nLoading cross-encoder model...")
 
     model = CrossEncoder(
         MODEL_NAME,
         max_length=512
     )
 
-    print("Cross-encoder model loaded.")
-
     return model
 
 
 def rerank_chunks(question, results, top_k=3):
 
+    if not isinstance(question, str):
+        raise ValueError(
+            "Question must be a string."
+        )
+
     question = question.strip()
 
     if not question:
-        raise ValueError("Question cannot be empty.")
+        raise ValueError(
+            "Question cannot be empty."
+        )
 
-    if top_k <= 0:
-        raise ValueError("top_k must be positive.")
+    if type(top_k) is not int or top_k < 1:
+        raise ValueError(
+            "top_k must be a positive integer."
+        )
 
     if not results:
         return []
 
     model = load_reranker()
 
-    # Create question-document pairs
     pairs = [
         (question, result["chunk"])
         for result in results
     ]
 
-    # Generate cross-encoder relevance scores
     scores = model.predict(
         pairs,
         batch_size=16,
         show_progress_bar=False
     )
 
-    scores = np.asarray(scores).reshape(-1)
-
+    # Ensure every retrieved chunk has a corresponding score
     if len(scores) != len(results):
-        raise ValueError("Scores and results must match.")
-
-    if not np.all(np.isfinite(scores)):
-        raise ValueError("Invalid reranking scores.")
+        raise ValueError(
+            "Scores and results must match."
+        )
 
     reranked_results = []
 
-    # Preserve original retrieval metadata
     for result, score in zip(results, scores):
 
-        reranked_results.append({
-            **result,
-            "rerank_score": float(score)
-        })
+        score = float(score)
 
-    # Sort by cross-encoder relevance
+        if not math.isfinite(score):
+            continue
+
+        updated_result = result.copy()
+
+        updated_result["rerank_score"] = score
+
+        reranked_results.append(updated_result)
+
     reranked_results.sort(
         key=lambda result: result["rerank_score"],
         reverse=True
     )
 
-    print("\n--- CROSS-ENCODER RERANKING DEBUG ---")
-    print("Question:", question)
-    print("Candidate chunks:", len(results))
-
-    for rank, result in enumerate(
-        reranked_results, start=1
-    ):
-        print(f"\nRank: {rank}")
-        print("Chunk ID:", result["chunk_id"])
-        print("Page:", result["page"])
-        print("Original score:", result["score"])
-        print("Rerank score:", result["rerank_score"])
-
-    final_results = reranked_results[:top_k]
-
-    print("\n--- FINAL RERANKED RESULTS ---")
-    print("Selected chunks:", len(final_results))
-    print(
-        "Selected chunk IDs:",
-        [result["chunk_id"] for result in final_results]
-    )
-
-    return final_results
+    return reranked_results[:top_k]

@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pymupdf
 
@@ -15,6 +16,8 @@ from app.retrieval import (
     retrieve_multi_query,
     format_context
 )
+
+from app.sparse_retrieval import build_sparse_index
 
 from app.token_utils import estimate_tokens
 
@@ -37,6 +40,9 @@ MULTI_QUERY_THRESHOLD = 0.35
 
 SINGLE_RERANK_THRESHOLD = -6.0
 MULTI_RERANK_THRESHOLD = -5.0
+
+HYBRID_MIN_SCORE = 0.30
+HYBRID_RERANK_THRESHOLD = -6.0
 
 
 # ===================================
@@ -92,36 +98,33 @@ st.set_page_config(
 # ===================================
 
 if "extracted_text" not in st.session_state:
-
     st.session_state.extracted_text = ""
 
 if "document_pages" not in st.session_state:
-
     st.session_state.document_pages = []
 
 if "ai_notes" not in st.session_state:
-
     st.session_state.ai_notes = ""
 
 if "completed_chunks" not in st.session_state:
-
     st.session_state.completed_chunks = []
 
 if "next_chunk_index" not in st.session_state:
-
     st.session_state.next_chunk_index = 0
 
 if "chat_history" not in st.session_state:
-
     st.session_state.chat_history = []
 
 if "document_chunks" not in st.session_state:
-
     st.session_state.document_chunks = []
 
 if "document_embeddings" not in st.session_state:
-
     st.session_state.document_embeddings = None
+
+# NEW: Store the sparse BM25 index.
+
+if "document_bm25_index" not in st.session_state:
+    st.session_state.document_bm25_index = None
 
 
 # ===================================
@@ -203,23 +206,20 @@ elif material_type == "YouTube Video":
 
 if st.button("🚀 Start Learning"):
 
-    # Reset previous document data
+    # Reset previous document data.
 
     st.session_state.extracted_text = ""
-
     st.session_state.document_pages = []
-
     st.session_state.ai_notes = ""
-
     st.session_state.completed_chunks = []
-
     st.session_state.next_chunk_index = 0
-
     st.session_state.chat_history = []
-
     st.session_state.document_chunks = []
-
     st.session_state.document_embeddings = None
+
+    # NEW: Reset the previous BM25 index.
+
+    st.session_state.document_bm25_index = None
 
     if material_type == "YouTube Video":
 
@@ -285,7 +285,7 @@ if st.button("🚀 Start Learning"):
                             page_text
                         )
 
-                        # Preserve page metadata
+                        # Preserve page metadata.
 
                         if cleaned_page_text:
 
@@ -294,7 +294,7 @@ if st.button("🚀 Start Learning"):
                                 "text": cleaned_page_text
                             })
 
-                        # Combined text for notes
+                        # Combined text for notes.
 
                         extracted_text += (
                             f"\n--- Page {page_number} ---\n"
@@ -329,7 +329,7 @@ if st.button("🚀 Start Learning"):
                 )
 
             # ===================================
-            # BUILD PAGE-AWARE DOCUMENT INDEX
+            # BUILD DOCUMENT INDEXES
             # ===================================
 
             if st.session_state.document_pages:
@@ -337,7 +337,7 @@ if st.button("🚀 Start Learning"):
                 try:
 
                     with st.spinner(
-                        "Building document index..."
+                        "Building semantic document index..."
                     ):
 
                         chunks, embeddings = (
@@ -355,7 +355,7 @@ if st.button("🚀 Start Learning"):
                         )
 
                     st.success(
-                        "Document indexed successfully!"
+                        "Semantic index created successfully!"
                     )
 
                     st.write(
@@ -374,9 +374,7 @@ if st.button("🚀 Start Learning"):
 
                     print(
                         "Pages with readable text:",
-                        len(
-                            st.session_state.document_pages
-                        )
+                        len(st.session_state.document_pages)
                     )
 
                     print(
@@ -394,6 +392,57 @@ if st.button("🚀 Start Learning"):
                     st.error(
                         f"Document indexing failed: {error}"
                     )
+
+                # ===================================
+                # NEW: BUILD BM25 SPARSE INDEX
+                # ===================================
+
+                if (
+                    st.session_state.document_chunks
+                    and st.session_state.document_embeddings
+                    is not None
+                ):
+
+                    try:
+
+                        with st.spinner(
+                            "Building BM25 keyword index..."
+                        ):
+
+                            bm25_index = build_sparse_index(
+                                st.session_state.document_chunks
+                            )
+
+                            st.session_state.document_bm25_index = (
+                                bm25_index
+                            )
+
+                        st.success(
+                            "BM25 index created successfully!"
+                        )
+
+                        print(
+                            "\n--- BM25 INDEX DEBUG ---"
+                        )
+
+                        print(
+                            "Indexed chunks:",
+                            bm25_index.corpus_size
+                        )
+
+                    except Exception as error:
+
+                        st.session_state.document_bm25_index = None
+
+                        st.warning(
+                            "BM25 indexing failed. "
+                            "Dense retrieval is still available."
+                        )
+
+                        print(
+                            "BM25 indexing error:",
+                            error
+                        )
 
         else:
 
@@ -470,9 +519,7 @@ if st.session_state.extracted_text.strip():
         if not has_progress:
 
             st.session_state.completed_chunks = []
-
             st.session_state.next_chunk_index = 0
-
             st.session_state.ai_notes = ""
 
         progress_bar = st.progress(
@@ -587,7 +634,9 @@ if st.session_state.extracted_text.strip():
                 "MMR",
                 "Multi-Query MMR",
                 "Cross-Encoder",
-                "Multi-Query Cross-Encoder"
+                "Multi-Query Cross-Encoder",
+                "Hybrid + Cross-Encoder",
+                "Multi-Query Hybrid + Cross-Encoder"
             ],
             index=4,
             key="retrieval_strategy"
@@ -604,23 +653,51 @@ if st.session_state.extracted_text.strip():
 
         use_multi_query = retrieval_strategy in [
             "Multi-Query MMR",
-            "Multi-Query Cross-Encoder"
+            "Multi-Query Cross-Encoder",
+            "Multi-Query Hybrid + Cross-Encoder"
         ]
 
         use_reranker = retrieval_strategy in [
             "Cross-Encoder",
-            "Multi-Query Cross-Encoder"
+            "Multi-Query Cross-Encoder",
+            "Hybrid + Cross-Encoder",
+            "Multi-Query Hybrid + Cross-Encoder"
+        ]
+
+        # NEW: Enable hybrid retrieval.
+
+        use_hybrid = retrieval_strategy in [
+            "Hybrid + Cross-Encoder",
+            "Multi-Query Hybrid + Cross-Encoder"
         ]
 
         # ===================================
         # SEMANTIC THRESHOLD
         # ===================================
 
-        default_min_score = (
-            MULTI_QUERY_THRESHOLD
-            if use_multi_query
-            else SINGLE_QUERY_THRESHOLD
-        )
+        if use_hybrid:
+
+            default_min_score = HYBRID_MIN_SCORE
+
+            similarity_slider_key = (
+                "multi_hybrid_min_score"
+                if use_multi_query
+                else "single_hybrid_min_score"
+            )
+
+        else:
+
+            default_min_score = (
+                MULTI_QUERY_THRESHOLD
+                if use_multi_query
+                else SINGLE_QUERY_THRESHOLD
+            )
+
+            similarity_slider_key = (
+                "multi_query_min_score"
+                if use_multi_query
+                else "single_query_min_score"
+            )
 
         min_score = st.slider(
             "Minimum similarity threshold",
@@ -628,16 +705,12 @@ if st.session_state.extracted_text.strip():
             max_value=1.0,
             value=default_min_score,
             step=0.05,
-            key=(
-                "multi_query_min_score"
-                if use_multi_query
-                else "single_query_min_score"
-            )
+            key=similarity_slider_key
         )
 
         st.caption(
-            "Higher thresholds filter weaker matches "
-            "but may exclude relevant information."
+            "Higher thresholds filter weaker semantic "
+            "matches but may exclude relevant information."
         )
 
         # ===================================
@@ -663,14 +736,55 @@ if st.session_state.extracted_text.strip():
             )
 
         # ===================================
+        # HYBRID CONFIGURATION
+        # ===================================
+
+        if use_hybrid:
+
+            st.info(
+                "Hybrid retrieval combines semantic "
+                "search and BM25 keyword search using "
+                "Reciprocal Rank Fusion."
+            )
+
+            st.caption(
+                f"Dense candidates: {FETCH_K} | "
+                f"BM25 candidates: {FETCH_K} | "
+                f"Fused candidate limit: {FETCH_K}"
+            )
+
+            st.caption(
+                "The similarity threshold applies only "
+                "to semantic retrieval, not BM25."
+            )
+
+        # ===================================
         # CROSS-ENCODER CONFIGURATION
         # ===================================
 
-        rerank_threshold = (
-            MULTI_RERANK_THRESHOLD
-            if use_multi_query
-            else SINGLE_RERANK_THRESHOLD
-        )
+        if use_hybrid:
+
+            rerank_threshold = HYBRID_RERANK_THRESHOLD
+
+            rerank_slider_key = (
+                "multi_hybrid_rerank_threshold"
+                if use_multi_query
+                else "single_hybrid_rerank_threshold"
+            )
+
+        else:
+
+            rerank_threshold = (
+                MULTI_RERANK_THRESHOLD
+                if use_multi_query
+                else SINGLE_RERANK_THRESHOLD
+            )
+
+            rerank_slider_key = (
+                "multi_query_rerank_threshold"
+                if use_multi_query
+                else "single_query_rerank_threshold"
+            )
 
         if use_reranker:
 
@@ -680,11 +794,7 @@ if st.session_state.extracted_text.strip():
                 max_value=10.0,
                 value=rerank_threshold,
                 step=0.5,
-                key=(
-                    "multi_query_rerank_threshold"
-                    if use_multi_query
-                    else "single_query_rerank_threshold"
-                )
+                key=rerank_slider_key
             )
 
             st.caption(
@@ -744,21 +854,45 @@ if st.session_state.extracted_text.strip():
             )
 
     # ===================================
-    # CHECK DOCUMENT INDEX
+    # CHECK DOCUMENT INDEXES
     # ===================================
 
-    index_ready = (
+    dense_index_ready = (
         bool(st.session_state.document_pages)
         and bool(st.session_state.document_chunks)
         and st.session_state.document_embeddings
         is not None
     )
 
-    if not index_ready:
+    bm25_index = st.session_state.document_bm25_index
+
+    sparse_index_ready = (
+        bm25_index is not None
+        and bm25_index.corpus_size
+        == len(st.session_state.document_chunks)
+    )
+
+    index_ready = (
+        dense_index_ready
+        and (
+            not use_hybrid
+            or sparse_index_ready
+        )
+    )
+
+    if not dense_index_ready:
 
         st.warning(
             "Document index is not ready. "
             "Please process your PDF again."
+        )
+
+    elif use_hybrid and not sparse_index_ready:
+
+        st.warning(
+            "BM25 index is not ready. "
+            "Process your PDF again or select "
+            "a dense retrieval strategy."
         )
 
     # ===================================
@@ -784,9 +918,7 @@ if st.session_state.extracted_text.strip():
 
                 try:
 
-                    api_key = st.secrets[
-                        "GROQ_API_KEY"
-                    ]
+                    api_key = st.secrets["GROQ_API_KEY"]
 
                     # ===================================
                     # UNIFIED QUERY PROCESSING
@@ -802,9 +934,7 @@ if st.session_state.extracted_text.strip():
                         allow_decomposition=use_multi_query
                     )
 
-                    query_status = query_result[
-                        "status"
-                    ]
+                    query_status = query_result["status"]
 
                     search_query = query_result[
                         "rewritten_query"
@@ -927,6 +1057,11 @@ if st.session_state.extracted_text.strip():
                         )
 
                         print(
+                            "Hybrid enabled:",
+                            use_hybrid
+                        )
+
+                        print(
                             "Top K per query:",
                             TOP_K
                         )
@@ -956,6 +1091,18 @@ if st.session_state.extracted_text.strip():
                             print(
                                 "Lambda:",
                                 lambda_mult
+                            )
+
+                        if use_hybrid:
+
+                            print(
+                                "Dense candidate limit:",
+                                FETCH_K
+                            )
+
+                            print(
+                                "BM25 candidate limit:",
+                                FETCH_K
                             )
 
                         if use_reranker:
@@ -992,7 +1139,14 @@ if st.session_state.extracted_text.strip():
                                 CONTEXT_TOKEN_BUDGET
                             ),
                             use_reranker=use_reranker,
-                            rerank_threshold=rerank_threshold
+                            rerank_threshold=rerank_threshold,
+
+                            # NEW: Hybrid retrieval parameters.
+
+                            use_hybrid=use_hybrid,
+                            bm25_index=(
+                                st.session_state.document_bm25_index
+                            )
                         )
 
                         # ===================================
@@ -1068,12 +1222,34 @@ if st.session_state.extracted_text.strip():
                                     result["page"]
                                 )
 
-                                print(
-                                    "Similarity score:",
-                                    result["score"]
+                                # Handle missing semantic scores.
+
+                                semantic_score = result.get(
+                                    "score"
                                 )
 
-                                # Cross-encoder metadata
+                                print(
+                                    "Similarity score:",
+                                    semantic_score
+                                    if semantic_score is not None
+                                    else "N/A"
+                                )
+
+                                # NEW: Hybrid retrieval metadata.
+
+                                if use_hybrid:
+
+                                    print(
+                                        "BM25 score:",
+                                        result.get("bm25_score")
+                                    )
+
+                                    print(
+                                        "RRF score:",
+                                        result.get("rrf_score")
+                                    )
+
+                                # Cross-encoder metadata.
 
                                 if "rerank_score" in result:
 

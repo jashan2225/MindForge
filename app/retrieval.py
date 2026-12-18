@@ -1,3 +1,4 @@
+
 import numpy as np
 
 from .embeddings import generate_embeddings
@@ -384,9 +385,9 @@ def retrieve_page_chunks(
     return formatted_results
 
 
-# ===================================
-# NEW: CROSS-ENCODER RETRIEVAL
-# ===================================
+# -----------------------------------
+# CROSS-ENCODER RETRIEVAL
+# -----------------------------------
 
 def retrieve_page_chunks_reranked(
     question,
@@ -432,7 +433,7 @@ def retrieve_page_chunks_reranked(
 
     print("Candidate pool limit:", fetch_k)
 
-    # Stage 1: Semantic candidate retrieval
+    # Stage 1: Semantic candidate retrieval.
 
     candidates = retrieve_page_chunks(
         question=question,
@@ -454,7 +455,7 @@ def retrieve_page_chunks_reranked(
 
         return []
 
-    # Stage 2: Cross-encoder scoring
+    # Stage 2: Cross-encoder scoring.
 
     scored_candidates = rerank_chunks(
         question=question,
@@ -462,7 +463,7 @@ def retrieve_page_chunks_reranked(
         top_k=fetch_k
     )
 
-    # Stage 3: Relevance filtering
+    # Stage 3: Relevance filtering.
 
     filtered_results = [
         result
@@ -501,7 +502,7 @@ def retrieve_page_chunks_reranked(
             f"{'ACCEPTED' if accepted else 'REJECTED'}"
         )
 
-    # Stage 4: Final selection
+    # Stage 4: Final selection.
 
     final_results = filtered_results[:top_k]
 
@@ -560,7 +561,7 @@ def merge_query_results(
 
     total_candidates = 0
 
-    # Collect unique candidates and preserve metadata
+    # Collect unique candidates and preserve metadata.
 
     for group in query_results:
 
@@ -579,7 +580,7 @@ def merge_query_results(
                     "matched_queries": [query]
                 }
 
-                # Preserve per-query reranking scores
+                # Preserve per-query reranking scores.
 
                 if "rerank_score" in result:
 
@@ -591,14 +592,40 @@ def merge_query_results(
 
                 candidate = candidates[chunk_id]
 
-                # Preserve highest semantic score
+                # NEW:
+                # Preserve available retrieval scores.
+                # Hybrid retrieval can contain None scores.
 
-                candidate["score"] = max(
-                    candidate["score"],
-                    result["score"]
-                )
+                for score_name in (
+                    "score",
+                    "bm25_score",
+                    "rrf_score"
+                ):
 
-                # Preserve all matching queries
+                    previous_score = candidate.get(
+                        score_name
+                    )
+
+                    current_score = result.get(
+                        score_name
+                    )
+
+                    if current_score is not None:
+
+                        if previous_score is None:
+
+                            candidate[score_name] = (
+                                current_score
+                            )
+
+                        else:
+
+                            candidate[score_name] = max(
+                                previous_score,
+                                current_score
+                            )
+
+                # Preserve all matching queries.
 
                 if query not in candidate["matched_queries"]:
 
@@ -606,7 +633,7 @@ def merge_query_results(
                         query
                     )
 
-                # Preserve reranking metadata
+                # Preserve reranking metadata.
 
                 if "rerank_score" in result:
 
@@ -649,7 +676,7 @@ def merge_query_results(
         total_candidates - len(candidates)
     )
 
-    # Determine the number of retrieval rounds
+    # Determine the number of retrieval rounds.
 
     max_rank = max(
         (
@@ -659,7 +686,7 @@ def merge_query_results(
         default=0
     )
 
-    # Select chunks in round-robin order
+    # Select chunks in round-robin order.
 
     for rank in range(max_rank):
 
@@ -679,7 +706,7 @@ def merge_query_results(
 
             candidate = candidates[chunk_id]
 
-            # Estimate complete proposed context
+            # Estimate complete proposed context.
 
             proposed_results = (
                 merged_results + [candidate]
@@ -693,7 +720,7 @@ def merge_query_results(
                 proposed_context
             )
 
-            # Skip chunks that exceed context budget
+            # Skip chunks that exceed context budget.
 
             if proposed_tokens > context_token_budget:
 
@@ -755,6 +782,7 @@ def merge_query_results(
 
 # ===================================
 # UPDATED: MULTI-QUERY RETRIEVAL
+# WITH HYBRID SUPPORT
 # ===================================
 
 def retrieve_multi_query(
@@ -769,28 +797,50 @@ def retrieve_multi_query(
     max_chunks=5,
     context_token_budget=1800,
     use_reranker=False,
-    rerank_threshold=-5.0
+    rerank_threshold=-5.0,
+    use_hybrid=False,
+    bm25_index=None
 ):
 
     if not isinstance(queries, list):
         raise ValueError("Queries must be a list.")
 
     if not queries:
-        raise ValueError("At least one query is required.")
+        raise ValueError(
+            "At least one query is required."
+        )
 
     if len(chunks) != len(embeddings):
-        raise ValueError("Chunks and embeddings must match.")
+        raise ValueError(
+            "Chunks and embeddings must match."
+        )
 
     if top_k <= 0:
         raise ValueError("top_k must be positive.")
 
     if max_chunks <= 0:
-        raise ValueError("max_chunks must be positive.")
+        raise ValueError(
+            "max_chunks must be positive."
+        )
 
     if context_token_budget <= 0:
         raise ValueError(
             "context_token_budget must be positive."
         )
+
+    # NEW: Validate hybrid retrieval requirements.
+
+    if use_hybrid:
+
+        if bm25_index is None:
+            raise ValueError(
+                "BM25 index is required for hybrid retrieval."
+            )
+
+        if len(chunks) != bm25_index.corpus_size:
+            raise ValueError(
+                "Chunks and BM25 index must match."
+            )
 
     if use_reranker:
 
@@ -809,7 +859,7 @@ def retrieve_multi_query(
 
     seen_queries = set()
 
-    # Normalize and deduplicate search queries
+    # Normalize and deduplicate search queries.
 
     for query in queries:
 
@@ -837,9 +887,17 @@ def retrieve_multi_query(
             "No valid search queries provided."
         )
 
-    # Determine active retrieval strategy
+    # Determine active retrieval strategy.
 
-    if use_reranker:
+    if use_hybrid and use_reranker:
+
+        strategy = "Hybrid + Cross-Encoder"
+
+    elif use_hybrid:
+
+        strategy = "Hybrid"
+
+    elif use_reranker:
 
         strategy = "Cross-Encoder"
 
@@ -867,9 +925,19 @@ def retrieve_multi_query(
 
         print("Rerank threshold:", rerank_threshold)
 
+    # NEW:
+    # Lazy import to avoid circular imports.
+
+    if use_hybrid:
+
+        from .hybrid_retrieval import (
+            retrieve_hybrid_chunks,
+            retrieve_hybrid_chunks_reranked
+        )
+
     query_results = []
 
-    # Retrieve chunks independently for each query
+    # Retrieve chunks independently for each query.
 
     for index, query in enumerate(
         clean_queries,
@@ -883,9 +951,41 @@ def retrieve_multi_query(
 
         print("Query:", query)
 
-        # Cross-encoder retrieval path
+        # NEW: Hybrid + Cross-Encoder retrieval.
 
-        if use_reranker:
+        if use_hybrid and use_reranker:
+
+            results = retrieve_hybrid_chunks_reranked(
+                question=query,
+                chunks=chunks,
+                embeddings=embeddings,
+                bm25_index=bm25_index,
+                top_k=top_k,
+                dense_fetch_k=fetch_k,
+                sparse_fetch_k=fetch_k,
+                dense_min_score=min_score,
+                fusion_fetch_k=fetch_k,
+                rerank_threshold=rerank_threshold
+            )
+
+        # NEW: Standard hybrid retrieval.
+
+        elif use_hybrid:
+
+            results = retrieve_hybrid_chunks(
+                question=query,
+                chunks=chunks,
+                embeddings=embeddings,
+                bm25_index=bm25_index,
+                top_k=top_k,
+                dense_fetch_k=fetch_k,
+                sparse_fetch_k=fetch_k,
+                dense_min_score=min_score
+            )
+
+        # Existing dense + Cross-Encoder retrieval.
+
+        elif use_reranker:
 
             results = retrieve_page_chunks_reranked(
                 question=query,
@@ -897,7 +997,7 @@ def retrieve_multi_query(
                 rerank_threshold=rerank_threshold
             )
 
-        # Existing standard and MMR retrieval paths
+        # Existing standard and MMR retrieval.
 
         else:
 
@@ -927,7 +1027,7 @@ def retrieve_multi_query(
             "results": results
         })
 
-    # Merge all retrieval results
+    # Merge all retrieval results.
 
     merged_results = merge_query_results(
         query_results=query_results,

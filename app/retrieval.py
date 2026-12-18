@@ -528,7 +528,7 @@ def retrieve_page_chunks_reranked(
 def format_context(results):
 
     return "\n\n".join(
-        f"[Page {result['page']} | "
+        f"[Page {result['page']}, "
         f"Chunk {result['chunk_id']}]\n"
         f"{result['chunk']}"
         for result in results
